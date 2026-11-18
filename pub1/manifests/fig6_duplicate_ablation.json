@@ -1,6 +1,6 @@
 {
   "figure": "fig6_duplicate_ablation",
-  "git_commit": "pre-release",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
   "environment": {
     "torch": "2.12.0",
     "numpy": "2.4.4",

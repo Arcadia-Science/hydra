@@ -1,6 +1,6 @@
 {
   "figure": "fig2",
-  "git_commit": "pre-release",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
   "environment": {
     "torch": "2.12.0",
     "numpy": "2.4.4",
@@ -31,7 +31,7 @@
   "files": [
     {
       "name": "fig2_meta.json",
-      "sha256": "ea235e8c545d8a769bb9d784f9e6a341a6ad92bde1b993c749d9dc35ab5f43ec",
+      "sha256": "f5c918d109467023b5cd70d3152d8a602db3457ca21e25232228bb04dfa8f64f",
       "keys": [
         "learned_function",
         "network",
