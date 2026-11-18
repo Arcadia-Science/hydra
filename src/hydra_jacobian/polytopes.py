@@ -30,7 +30,7 @@ Behavior changes vs. the original research code:
   - activation_patterns works from the weight matrices in float64. hydra_jac's
     classical_labels_from_model and functional_polytope.classical_partition_from_relu evaluated the
     model in float32; on all 45 ReLU checkpoints at the 10,000 Part 1 inputs the float32 and float64
-    patterns are identical (docs/ports/polytopes.md), so no count changes.
+    patterns are identical (port notes, not distributed), so no count changes.
   - redundancy_ratio takes the two counts and raises on non-positive values; the original took label
     arrays and returned NaN for substrates without a classical partition (the pub leaves R undefined for
     SiLU; callers do not compute it).

@@ -8,9 +8,10 @@ __pycache__/
 .DS_Store
 outputs/
 data/raw/
-models/
 *.pt
 *.pth
+# The released checkpoints (90 networks, ~0.5 MB) are tracked.
+!models/**/*.pt
 .env
 .venv/
 build/

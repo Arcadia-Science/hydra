@@ -16,7 +16,6 @@ clean:
 PY ?= python
 
 part1-data:
-	$(PY) -m pub1.part1_xnor.train --activation relu --widths 32
 	$(PY) -m pub1.part1_xnor.fig2_data
 	$(PY) -m pub1.part1_xnor.fig3_data
 	$(PY) -m pub1.part1_xnor.fig4_data

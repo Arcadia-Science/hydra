@@ -10,6 +10,7 @@ import torch
 from hydra_jacobian import config, mlp
 
 from ._nets import BiasFreeMLP
+from ._platform import ON_REFERENCE_PLATFORM
 
 ATOL = 1e-12
 # Float32 training: results agree across platforms to ~1e-7 relative, not bit for bit (BLAS, CPU, torch build).
@@ -130,15 +131,17 @@ def test_errors():
 @NEEDS_MODELS
 def test_inventory_matches_trained_widths():
     grid = {(a, w, s) for a, w, s, _ in mlp.inventory()}
-    expected = {("relu", w, s) for w in (2, 4, 6, 8, 10, 12, 16, 24, 48) for s in range(5)} | \
+    expected = {("relu", w, s) for w in (2, 4, 6, 8, 10, 12, 16, 24, 32, 48) for s in range(5)} | \
         {("silu", w, s) for w in (2, 4, 6, 8, 10, 12, 16, 24) for s in range(5)}
-    assert grid == expected
+    assert grid == expected and len(grid) == 90
 
 
 @NEEDS_MODELS
+@ON_REFERENCE_PLATFORM
 @pytest.mark.parametrize("act, epochs", [("relu", 622), ("silu", 309)])
 def test_retraining_w16_seed0_matches_released(act, epochs):
-    """Bit-identical in the README environment (docs: retraining note); within float32 tolerance elsewhere."""
+    """Retraining stops at the released epoch and matches the released weights. The stopping epoch is an integer set
+    by float32 early-stopping comparisons, so it can shift off the reference platform; the test runs only there."""
     stored, meta = mlp.load(mlp.checkpoint_path(act, 16, 0))
     res = mlp.train(16, 0, act)
     assert res.epochs_run == epochs

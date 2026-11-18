@@ -40,7 +40,7 @@ FILES = [
 ]
 SKIP_COLUMNS: dict[str, list[str]] = {}
 # The original renormalized mode centers (sensor_vis.compute_mode_centers) before arccos, so an unmoved mode reads
-# ~4e-7 deg instead of 0; far below the 0.5 deg grid resolution (docs/ports/fig10_11_12_data.md).
+# ~4e-7 deg instead of 0; far below the 0.5 deg grid resolution (port notes, not distributed).
 TOLERANCE: dict[str, dict[str, float]] = {"fig10fgh_ablations.csv": {"median_mode_shift_deg": 1e-6,
                                                                      "worst_mode_shift_deg": 1e-6}}
 

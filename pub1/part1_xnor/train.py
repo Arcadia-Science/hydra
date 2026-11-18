@@ -1,24 +1,24 @@
-"""Part 1 (Figs 2-4) and Part 3 models: locate released checkpoints, or retrain with hydra_jacobian.mlp.train.
+"""Part 1 (Figs 2-4) and Part 3 models: locate the released checkpoints, or retrain with hydra_jacobian.mlp.train.
 
-The pub1 producers default to the RELEASED checkpoints, read from $HYDRA_MODELS through hydra_jacobian.mlp
-(checkpoints/func_a_seed{S}_{W}x{W}.pt for ReLU, checkpoints_silu/ for SiLU): ReLU W in {2, 4, 6, 8, 10, 12, 16, 24, 48},
-SiLU W in {2, ..., 24}, seeds 0-4 (85 networks). Fig 4c also shows ReLU W = 32, which is not in that set: the original
-used the no-regularization baseline of scripts/train_reg_sweeps.py (outputs/checkpoints_reg/baseline/relu/), trained
-with the same loop and recipe. This script retrains it (`--widths 32`); the retrained W = 32 seeds 0-4 are bit-identical
-to those baseline checkpoints in the README environment (and the baseline W = 48 checkpoints are bit-identical to the
-released W = 48). Bit-identical retraining is expected only in the environment recorded in the README ("Reproducing");
-elsewhere, use released checkpoints.
+The pub1 producers read the RELEASED checkpoints, shipped in models/ ($HYDRA_MODELS overrides) and loaded through
+hydra_jacobian.mlp (checkpoints/func_a_seed{S}_{W}x{W}.pt for ReLU, checkpoints_silu/ for SiLU): ReLU W in
+{2, 4, 6, 8, 10, 12, 16, 24, 32, 48}, SiLU W in {2, ..., 24}, seeds 0-4 (90 networks). ReLU W = 32 (Fig 4c only) is the
+no-regularization baseline of the original's regularization sweep (scripts/train_reg_sweeps.py), trained with the same
+loop and recipe; this script's retrained W = 32 seeds 0-4 are bit-identical to it in the README environment.
+
+Retraining is optional: no producer and no make target retrains anything. Bit-identical retraining is expected only in
+the environment recorded in the README; elsewhere retrained networks differ slightly, and the released checkpoints are
+what reproduce the pub's numbers.
 
 Canonical source(s) in the original research code:
   - scripts/train_field_stability_checkpoints.py:62 build_and_train  — the loop that trained every checkpoint
     (ported as hydra_jacobian.mlp.train; src/hydra_jac/train.py and mlp_experiments/ were not used)
-  - scripts/train_reg_sweeps.py  — baseline (no regularization) W = 32, 48 used by Fig 4c
+  - scripts/train_reg_sweeps.py  — baseline (no regularization) W = 32, released here (Fig 4c)
 
 Reads: $HYDRA_MODELS (released checkpoints, read-only)
 Writes: <outputs>/pub1/models/checkpoints[_silu]/func_a_seed{S}_{W}x{W}.pt (never into $HYDRA_MODELS)
 
 Usage:
-  python -m pub1.part1_xnor.train --activation relu --widths 32            # train what Fig 4c needs
   python -m pub1.part1_xnor.train --activation relu --widths 16 --check    # retrain and compare to released
 
 Status: PORTED (thin wrapper over hydra_jacobian.mlp.train / hydra_jacobian.mlp.save).
@@ -36,8 +36,7 @@ from hydra_jacobian import mlp
 from hydra_jacobian.config import models_dir, outputs_dir
 
 SEEDS = (0, 1, 2, 3, 4)
-RELEASED_WIDTHS = {"relu": (2, 4, 6, 8, 10, 12, 16, 24, 48), "silu": (2, 4, 6, 8, 10, 12, 16, 24)}
-TRAINED_HERE = {"relu": (32,)}  # widths the producers need that are not released
+RELEASED_WIDTHS = {"relu": (2, 4, 6, 8, 10, 12, 16, 24, 32, 48), "silu": (2, 4, 6, 8, 10, 12, 16, 24)}
 
 
 def trained_root() -> Path:
@@ -45,13 +44,11 @@ def trained_root() -> Path:
 
 
 def model_path(activation: str, width: int, seed: int) -> Path:
-    """Released checkpoint if present, else one trained by this script; raise if neither exists."""
-    for root in (models_dir(), trained_root()):
-        p = mlp.checkpoint_path(activation, width, seed, root=root)
-        if p.exists():
-            return p
-    raise FileNotFoundError(f"no checkpoint for {activation} W={width} seed={seed}; run "
-                            f"python -m pub1.part1_xnor.train --activation {activation} --widths {width}")
+    """The released checkpoint ($HYDRA_MODELS, default models/); raise if it is missing."""
+    p = mlp.checkpoint_path(activation, width, seed, root=models_dir())
+    if not p.exists():
+        raise FileNotFoundError(f"no released checkpoint for {activation} W={width} seed={seed} at {p}")
+    return p
 
 
 def load(activation: str, width: int, seed: int) -> mlp.MLP:

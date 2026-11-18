@@ -4,7 +4,7 @@ von Mises density of Jacobian directions and functional polytopes P (d), cross-s
 Canonical source(s) in the original research code:
   - scripts/plot_function_a_polytope_count_vs_width.py  — Fig 4c points (data/function_a_polytope_count_vs_width.csv,
     layout reproduced); Pc from scripts/function_a/pc_vs_width_reg.py on the released checkpoints plus the
-    regularization-sweep baseline W = 32 (retrained here, pub1/part1_xnor/train.py)
+    regularization-sweep baseline W = 32 (released in models/ with the others)
   - scripts/function_a/landscape_across_seeds_relu_export.py  — Fig 4d networks (ReLU W 8, 16, 24 x seeds 0-4);
     regenerated with the Methods procedure (hydra_jacobian.modes) on the shared inputs (decision 2026-11-04; the display path
     is not ported)

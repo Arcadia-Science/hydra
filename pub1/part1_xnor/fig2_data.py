@@ -38,7 +38,7 @@ WIDTH, SEED, ACT = 16, 0, "relu"
 DEAD = 1e-6
 N_SUBSET, GRID_N = 500, 30
 NEAR_ZERO = 0.05
-W_STAR = {"relu": 8, "silu": 4}  # docs/methods_edits.md #17
+W_STAR = {"relu": 8, "silu": 4}  # port notes (not distributed)
 QUAD_NAMES = ["(-,-)", "(-,+)", "(+,-)", "(+,+)"]
 
 

@@ -28,7 +28,7 @@ Behavior changes vs. the original research code:
     (remake_grassmannian_relu.find_wstar, median); field_stability.identify_wstar used the joint gate with mean
     aggregation. On the Fig 4e data and on the shared inputs every variant gives ReLU 8, SiLU 4.
   - Fig 4e is recomputed on the shared 10,000 torch-seed-0 inputs (was 2,000 inputs, default_rng(999)); w* and the
-    plateau claims are unchanged (docs/ports/capacity.md).
+    plateau claims are unchanged (port notes, not distributed).
   - direction_cosines keeps field_stability.per_sample_cosine's dead-input convention (both zero -> 1, one zero ->
     0) as the default and clips to [-1, 1]; dead_threshold makes "zero" explicit (default 0.0: exact zeros, as the
     original). Counting only inputs live in both seeds would give a ReLU cosine-only w* of 4.
