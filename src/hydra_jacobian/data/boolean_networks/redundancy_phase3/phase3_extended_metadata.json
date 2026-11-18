@@ -1,0 +1,747 @@
+{
+  "networks": [
+    {
+      "G_type": "AND",
+      "combiner_type": "OR",
+      "variant": "N2rewired2",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        6
+      ],
+      "B_parents": [
+        5,
+        7
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2
+      ],
+      "B_input_coverage": [
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase2/phase2_AND_or_N2.json",
+      "function_preserved_vs_N2": false,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [
+        "0111",
+        "1110"
+      ],
+      "function_preserved_vs_N2_exact_arithmetic": false,
+      "differing_corners_exact_arithmetic": [
+        "0111",
+        "1110"
+      ],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "notes": ""
+    },
+    {
+      "G_type": "AND",
+      "combiner_type": "MEAN",
+      "variant": "N2rewired2",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        6
+      ],
+      "B_parents": [
+        5,
+        7
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2
+      ],
+      "B_input_coverage": [
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase2/phase2_AND_mean_N2.json",
+      "function_preserved_vs_N2": true,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [],
+      "function_preserved_vs_N2_exact_arithmetic": false,
+      "differing_corners_exact_arithmetic": [
+        "0111",
+        "1110"
+      ],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "notes": ""
+    },
+    {
+      "G_type": "OR",
+      "combiner_type": "OR",
+      "variant": "N2",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        5
+      ],
+      "B_parents": [
+        6,
+        7
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "B_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase3/phase3_OR_or_N2.json",
+      "function_preserved_vs_N2": true,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [],
+      "function_preserved_vs_N2_exact_arithmetic": true,
+      "differing_corners_exact_arithmetic": [],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": "reference network"
+    },
+    {
+      "G_type": "OR",
+      "combiner_type": "OR",
+      "variant": "N2rewired",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        7
+      ],
+      "B_parents": [
+        5,
+        6
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "B_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase3/phase3_OR_or_N2.json",
+      "function_preserved_vs_N2": true,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [],
+      "function_preserved_vs_N2_exact_arithmetic": true,
+      "differing_corners_exact_arithmetic": [],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": ""
+    },
+    {
+      "G_type": "OR",
+      "combiner_type": "OR",
+      "variant": "N2rewired2",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        6
+      ],
+      "B_parents": [
+        5,
+        7
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2
+      ],
+      "B_input_coverage": [
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase3/phase3_OR_or_N2.json",
+      "function_preserved_vs_N2": true,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [],
+      "function_preserved_vs_N2_exact_arithmetic": true,
+      "differing_corners_exact_arithmetic": [],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": ""
+    },
+    {
+      "G_type": "OR",
+      "combiner_type": "MEAN",
+      "variant": "N2",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        5
+      ],
+      "B_parents": [
+        6,
+        7
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "B_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase3/phase3_OR_mean_N2.json",
+      "function_preserved_vs_N2": true,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [],
+      "function_preserved_vs_N2_exact_arithmetic": true,
+      "differing_corners_exact_arithmetic": [],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": "reference network"
+    },
+    {
+      "G_type": "OR",
+      "combiner_type": "MEAN",
+      "variant": "N2rewired",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        7
+      ],
+      "B_parents": [
+        5,
+        6
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "B_input_coverage": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase3/phase3_OR_mean_N2.json",
+      "function_preserved_vs_N2": true,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [],
+      "function_preserved_vs_N2_exact_arithmetic": true,
+      "differing_corners_exact_arithmetic": [],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": ""
+    },
+    {
+      "G_type": "OR",
+      "combiner_type": "MEAN",
+      "variant": "N2rewired2",
+      "target_node": 10,
+      "n_nodes": 15,
+      "layer1_nodes": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "A_path_node": 8,
+      "B_path_node": 9,
+      "A_parents": [
+        4,
+        6
+      ],
+      "B_parents": [
+        5,
+        7
+      ],
+      "A_parents_in_N2": [
+        4,
+        5
+      ],
+      "B_parents_in_N2": [
+        6,
+        7
+      ],
+      "A_input_coverage": [
+        0,
+        1,
+        2
+      ],
+      "B_input_coverage": [
+        1,
+        2,
+        3
+      ],
+      "shared_inputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "reference_N2": "data/redundancy_phase3/phase3_OR_mean_N2.json",
+      "function_preserved_vs_N2": false,
+      "function_check": "exhaustive truth table over inputs 0-3, package discrete rules (discrete MEAN = mean > 0.5)",
+      "differing_corners": [
+        "0001",
+        "1000"
+      ],
+      "function_preserved_vs_N2_exact_arithmetic": false,
+      "differing_corners_exact_arithmetic": [
+        "0001",
+        "1000"
+      ],
+      "truth_table_corner_order": [
+        "0000",
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "0101",
+        "0110",
+        "0111",
+        "1000",
+        "1001",
+        "1010",
+        "1011",
+        "1100",
+        "1101",
+        "1110",
+        "1111"
+      ],
+      "truth_table": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "notes": ""
+    }
+  ]
+}

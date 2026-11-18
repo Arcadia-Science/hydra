@@ -1,0 +1,51 @@
+{
+  "figure": "fig10_11_12_orthogonal",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "widths": [
+      8,
+      16,
+      24
+    ],
+    "n_inputs": 10000,
+    "input_seed": 0,
+    "orthogonal_threshold": 0.05,
+    "cutoff": 0.9,
+    "eps": 1e-12,
+    "dead_threshold": 1e-10,
+    "models": "$HYDRA_MODELS"
+  },
+  "files": [
+    {
+      "name": "orthogonal_overturn_meta.json",
+      "sha256": "0c7f36040f3a487910637eb723ef07fffa8194c6001c47143d5f8ce3889c4e1e",
+      "keys": [
+        "definitions",
+        "max_closed_form_err_layer2",
+        "networks",
+        "per_W",
+        "per_network"
+      ]
+    },
+    {
+      "name": "orthogonal_pairs_max_abs_s.csv",
+      "sha256": "161f1afd08a09243fa24f45042f4b369af5fc9b2754f3b56f48544447033ba4d",
+      "rows": 3394
+    }
+  ]
+}

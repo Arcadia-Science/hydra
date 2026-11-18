@@ -1,0 +1,43 @@
+{
+  "figure": "table1",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "n_inputs": 2000,
+    "input_seed": 42,
+    "substrate": "pwl",
+    "dtype": "float64",
+    "dead_threshold": 1e-10,
+    "output_difference_tolerance": 1e-10,
+    "floor": {
+      "network": "phase2_AND_mean_N2",
+      "n_draws": 20,
+      "seed": 42,
+      "quantile": 0.95
+    },
+    "boolnet_data_root": "$HYDRA_BOOLNET_DATA"
+  },
+  "files": [
+    {
+      "name": "table1.csv",
+      "sha256": "062b5897e76c027652f57ff9e7a58857de0feae2fc4e00eb8004dba58bd65c86",
+      "rows": 8
+    },
+    {
+      "name": "table1_meta.json",
+      "sha256": "dbbafd9582d5e13b7d2624967402d29cb8a33292550136b7ccbb468f6987640c",
+      "keys": [
+        "floor",
+        "floor_network",
+        "rows"
+      ]
+    }
+  ]
+}

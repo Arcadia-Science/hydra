@@ -1,0 +1,22 @@
+# Exact environment that reproduced the released checkpoints bit for bit (README, "Reproducing"):
+# macOS 26.5 arm64 (Apple M2), CPU only. Python packages are the PyPI wheels used there.
+#   conda env create -n hydra-jacobian -f envs/dev.yml
+#   conda activate hydra-jacobian
+channels:
+  - conda-forge
+dependencies:
+  - python=3.13.13
+  - pip=26.0.1
+  - pip:
+      - setuptools==81.0.0
+      - wheel==0.46.3
+      - torch==2.12.0
+      - numpy==2.4.4
+      - scipy==1.17.1
+      - matplotlib==3.10.9
+      - pandas==3.0.5
+      - pytest==9.0.3
+      - pytest-cov==7.1.0
+      - ruff==0.15.15
+      - mypy==2.1.0
+      - -e ..

@@ -1,0 +1,87 @@
+{
+  "figure": "fig2",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "network": {
+      "activation": "relu",
+      "width": 16,
+      "seed": 0,
+      "checkpoint": "func_a_seed0_16x16.pt"
+    },
+    "inputs": "uniform_inputs(): 10,000, torch seed 0",
+    "heldout": "heldout_inputs(): 500, torch seed 42",
+    "dtype": "float64",
+    "dead_threshold": 1e-06,
+    "panel_g_subset": "first 500 of uniform_inputs(), stable-sorted by quadrant code 2*[a>0]+[b>0]",
+    "grid": "30 x 30 cell centres on [-1, 1]^2",
+    "w_star": {
+      "relu": 8,
+      "silu": 4
+    },
+    "models": "$HYDRA_MODELS"
+  },
+  "files": [
+    {
+      "name": "fig2_meta.json",
+      "sha256": "f5c918d109467023b5cd70d3152d8a602db3457ca21e25232228bb04dfa8f64f",
+      "keys": [
+        "learned_function",
+        "network",
+        "panel_g",
+        "sij_by_quadrant_relation"
+      ]
+    },
+    {
+      "name": "fig2_sij_by_quadrant.csv",
+      "sha256": "ba7f36402fd3c9f27cb91075f8065f0a44576ef4020550267872d4dfe2661988",
+      "rows": 480
+    },
+    {
+      "name": "fig2d_jacobian_field.csv",
+      "sha256": "139a4e8696f28e2808e7aaa97f05e73e94db09d2eb1220d07d16ce4104b28279",
+      "rows": 900
+    },
+    {
+      "name": "fig2f_learned_function.csv",
+      "sha256": "4fbfcfff74b670744bd5955cabcb23e4f58bc0598e6b392c0b0305f6901ecd9e",
+      "rows": 85
+    },
+    {
+      "name": "fig2f_output_vs_target.csv",
+      "sha256": "1a82b35e4e4ea50b894bf3a310fb83464ddbf35736dbd19bca9fb38eb6a75b88",
+      "rows": 500
+    },
+    {
+      "name": "fig2g_sij_matrix.npz",
+      "sha256": "d487146c172964d2de9af37330e2c788f4c6e9afff492fa2ead23828891488b8",
+      "arrays": {
+        "input_index": [
+          500
+        ],
+        "x": [
+          500,
+          2
+        ],
+        "quadrant": [
+          500
+        ],
+        "sij_network": [
+          500,
+          500
+        ],
+        "sij_analytical": [
+          500,
+          500
+        ]
+      }
+    }
+  ]
+}

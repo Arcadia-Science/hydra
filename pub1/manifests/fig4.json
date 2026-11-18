@@ -1,0 +1,484 @@
+{
+  "figure": "fig4",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "widths": {
+      "relu": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        24,
+        32,
+        48
+      ],
+      "silu": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        16,
+        24
+      ]
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fig4c_widths": [
+      2,
+      4,
+      8,
+      16,
+      24,
+      32,
+      48
+    ],
+    "fig4d_widths": [
+      8,
+      16,
+      24
+    ],
+    "fig4e_widths": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      16,
+      24
+    ],
+    "inputs": "uniform_inputs(): 10,000, torch seed 0",
+    "dtype": "float64",
+    "pc_eps": 1e-12,
+    "dead_threshold": 1e-06,
+    "w_star": "joint: median Grassmannian (k = 2) <= 0.3 and mean cosine >= 0.95 at that width and every larger width",
+    "field_grid": "100 x 100 cell centres on [-1, 1]^2",
+    "models": "$HYDRA_MODELS; ReLU W = 32 from pub1/part1_xnor/train.py"
+  },
+  "files": [
+    {
+      "name": "fig4_meta.json",
+      "sha256": "f721b1492051158f83ca4eefa79fe85ed9fa135765290f04d9ae8ea4eefde763",
+      "keys": [
+        "fig4c",
+        "fig4d",
+        "fig4e",
+        "width_ranges",
+        "widths"
+      ]
+    },
+    {
+      "name": "fig4_networks.csv",
+      "sha256": "86dbf323c4b25eb3c2f3822c8fd592f0f6bf5f4b0f1c91f020c9ae7cd966f5d1",
+      "rows": 90
+    },
+    {
+      "name": "fig4ab_fields.npz",
+      "sha256": "c779d566fb9fdcbe96d020fbc623b3756e19b05c5ab2a1c7dbcac670b964e784",
+      "arrays": {
+        "grid": [
+          10000,
+          2
+        ],
+        "relu_w2_s0": [
+          10000,
+          2
+        ],
+        "relu_w2_s1": [
+          10000,
+          2
+        ],
+        "relu_w2_s2": [
+          10000,
+          2
+        ],
+        "relu_w2_s3": [
+          10000,
+          2
+        ],
+        "relu_w2_s4": [
+          10000,
+          2
+        ],
+        "relu_w4_s0": [
+          10000,
+          2
+        ],
+        "relu_w4_s1": [
+          10000,
+          2
+        ],
+        "relu_w4_s2": [
+          10000,
+          2
+        ],
+        "relu_w4_s3": [
+          10000,
+          2
+        ],
+        "relu_w4_s4": [
+          10000,
+          2
+        ],
+        "relu_w6_s0": [
+          10000,
+          2
+        ],
+        "relu_w6_s1": [
+          10000,
+          2
+        ],
+        "relu_w6_s2": [
+          10000,
+          2
+        ],
+        "relu_w6_s3": [
+          10000,
+          2
+        ],
+        "relu_w6_s4": [
+          10000,
+          2
+        ],
+        "relu_w8_s0": [
+          10000,
+          2
+        ],
+        "relu_w8_s1": [
+          10000,
+          2
+        ],
+        "relu_w8_s2": [
+          10000,
+          2
+        ],
+        "relu_w8_s3": [
+          10000,
+          2
+        ],
+        "relu_w8_s4": [
+          10000,
+          2
+        ],
+        "relu_w10_s0": [
+          10000,
+          2
+        ],
+        "relu_w10_s1": [
+          10000,
+          2
+        ],
+        "relu_w10_s2": [
+          10000,
+          2
+        ],
+        "relu_w10_s3": [
+          10000,
+          2
+        ],
+        "relu_w10_s4": [
+          10000,
+          2
+        ],
+        "relu_w12_s0": [
+          10000,
+          2
+        ],
+        "relu_w12_s1": [
+          10000,
+          2
+        ],
+        "relu_w12_s2": [
+          10000,
+          2
+        ],
+        "relu_w12_s3": [
+          10000,
+          2
+        ],
+        "relu_w12_s4": [
+          10000,
+          2
+        ],
+        "relu_w16_s0": [
+          10000,
+          2
+        ],
+        "relu_w16_s1": [
+          10000,
+          2
+        ],
+        "relu_w16_s2": [
+          10000,
+          2
+        ],
+        "relu_w16_s3": [
+          10000,
+          2
+        ],
+        "relu_w16_s4": [
+          10000,
+          2
+        ],
+        "relu_w24_s0": [
+          10000,
+          2
+        ],
+        "relu_w24_s1": [
+          10000,
+          2
+        ],
+        "relu_w24_s2": [
+          10000,
+          2
+        ],
+        "relu_w24_s3": [
+          10000,
+          2
+        ],
+        "relu_w24_s4": [
+          10000,
+          2
+        ],
+        "relu_w32_s0": [
+          10000,
+          2
+        ],
+        "relu_w32_s1": [
+          10000,
+          2
+        ],
+        "relu_w32_s2": [
+          10000,
+          2
+        ],
+        "relu_w32_s3": [
+          10000,
+          2
+        ],
+        "relu_w32_s4": [
+          10000,
+          2
+        ],
+        "relu_w48_s0": [
+          10000,
+          2
+        ],
+        "relu_w48_s1": [
+          10000,
+          2
+        ],
+        "relu_w48_s2": [
+          10000,
+          2
+        ],
+        "relu_w48_s3": [
+          10000,
+          2
+        ],
+        "relu_w48_s4": [
+          10000,
+          2
+        ],
+        "silu_w2_s0": [
+          10000,
+          2
+        ],
+        "silu_w2_s1": [
+          10000,
+          2
+        ],
+        "silu_w2_s2": [
+          10000,
+          2
+        ],
+        "silu_w2_s3": [
+          10000,
+          2
+        ],
+        "silu_w2_s4": [
+          10000,
+          2
+        ],
+        "silu_w4_s0": [
+          10000,
+          2
+        ],
+        "silu_w4_s1": [
+          10000,
+          2
+        ],
+        "silu_w4_s2": [
+          10000,
+          2
+        ],
+        "silu_w4_s3": [
+          10000,
+          2
+        ],
+        "silu_w4_s4": [
+          10000,
+          2
+        ],
+        "silu_w6_s0": [
+          10000,
+          2
+        ],
+        "silu_w6_s1": [
+          10000,
+          2
+        ],
+        "silu_w6_s2": [
+          10000,
+          2
+        ],
+        "silu_w6_s3": [
+          10000,
+          2
+        ],
+        "silu_w6_s4": [
+          10000,
+          2
+        ],
+        "silu_w8_s0": [
+          10000,
+          2
+        ],
+        "silu_w8_s1": [
+          10000,
+          2
+        ],
+        "silu_w8_s2": [
+          10000,
+          2
+        ],
+        "silu_w8_s3": [
+          10000,
+          2
+        ],
+        "silu_w8_s4": [
+          10000,
+          2
+        ],
+        "silu_w10_s0": [
+          10000,
+          2
+        ],
+        "silu_w10_s1": [
+          10000,
+          2
+        ],
+        "silu_w10_s2": [
+          10000,
+          2
+        ],
+        "silu_w10_s3": [
+          10000,
+          2
+        ],
+        "silu_w10_s4": [
+          10000,
+          2
+        ],
+        "silu_w12_s0": [
+          10000,
+          2
+        ],
+        "silu_w12_s1": [
+          10000,
+          2
+        ],
+        "silu_w12_s2": [
+          10000,
+          2
+        ],
+        "silu_w12_s3": [
+          10000,
+          2
+        ],
+        "silu_w12_s4": [
+          10000,
+          2
+        ],
+        "silu_w16_s0": [
+          10000,
+          2
+        ],
+        "silu_w16_s1": [
+          10000,
+          2
+        ],
+        "silu_w16_s2": [
+          10000,
+          2
+        ],
+        "silu_w16_s3": [
+          10000,
+          2
+        ],
+        "silu_w16_s4": [
+          10000,
+          2
+        ],
+        "silu_w24_s0": [
+          10000,
+          2
+        ],
+        "silu_w24_s1": [
+          10000,
+          2
+        ],
+        "silu_w24_s2": [
+          10000,
+          2
+        ],
+        "silu_w24_s3": [
+          10000,
+          2
+        ],
+        "silu_w24_s4": [
+          10000,
+          2
+        ]
+      }
+    },
+    {
+      "name": "fig4c_pc_vs_width.csv",
+      "sha256": "4538938d7c51d77303b5b452dc41f2d84c875397cbab9011cf39a71245448183",
+      "rows": 35
+    },
+    {
+      "name": "fig4d_density.csv",
+      "sha256": "c3ce66714cc1e992789790f481d5d0dd278a84650074d3dd41f8dad74eb17844",
+      "rows": 64800
+    },
+    {
+      "name": "fig4d_modes.csv",
+      "sha256": "d81a9f9849cf0303988d030203efb600b586498cf84d0ac60fad552ee86b1d72",
+      "rows": 339
+    },
+    {
+      "name": "fig4e_field_stability.csv",
+      "sha256": "49f9ada9290aed250034d178c6108319e89cfe13e95b6b28fb349496931e7682",
+      "rows": 160
+    }
+  ]
+}

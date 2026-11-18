@@ -1,0 +1,87 @@
+{
+  "figure": "fig3",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "primary": {
+      "activation": "relu",
+      "width": 16,
+      "seed": 0
+    },
+    "stats_networks": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "widths": [
+        4,
+        8,
+        12,
+        16,
+        24
+      ],
+      "activations": [
+        "relu",
+        "silu"
+      ]
+    },
+    "inputs": "uniform_inputs(): 10,000, torch seed 0",
+    "dtype": "float64",
+    "axis_exclusion": 0.02,
+    "near_orthogonal_tol": 0.05,
+    "dead_threshold": 1e-06,
+    "pc_eps": 1e-12,
+    "eps_sweep": "logspace(-17, 1, 181)",
+    "example_pair": "closest near-orthogonal same-quadrant pair in input space",
+    "map_grid": "200 x 200 on [-1, 1]^2",
+    "zoom_grid": "150 x 150, half-width max(4 * distance, 0.06)",
+    "models": "$HYDRA_MODELS"
+  },
+  "files": [
+    {
+      "name": "fig3_meta.json",
+      "sha256": "12bf7a74bec6019838fbecd307cca71da060a52a1d698208d02a85d7eb484389",
+      "keys": [
+        "network",
+        "pair",
+        "partition",
+        "primary_stats"
+      ]
+    },
+    {
+      "name": "fig3_same_quadrant_orthogonal_stats.csv",
+      "sha256": "75d2cbdb018ef2bb648408d1989c1cd2af12f8bbaf6f14f98358b931fef6295a",
+      "rows": 75
+    },
+    {
+      "name": "fig3a_polytope_map.csv",
+      "sha256": "d5ba3687f154e1f8234612ae2cc2065ebfe9f104a6c83a8cdac05fa472c855d3",
+      "rows": 40000
+    },
+    {
+      "name": "fig3b_pair_zoom.csv",
+      "sha256": "f3a10c820261b4117a7361ebf4f4f5481e5101e26a033ee7ad75cbc433423409",
+      "rows": 22500
+    },
+    {
+      "name": "fig3bc_pair.csv",
+      "sha256": "9134689f52a42e3643d692c84106b28869a79a71d5529b2c468411e85106b3fd",
+      "rows": 2
+    },
+    {
+      "name": "fig3d_pc_vs_eps.csv",
+      "sha256": "feb99a34052773087d2f679475415cc28edad2b8080d13e2c40a3318258c5c59",
+      "rows": 181
+    }
+  ]
+}

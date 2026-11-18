@@ -1,0 +1,53 @@
+{
+  "figure": "fig8",
+  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "n_inputs": 2000,
+    "input_seed": 42,
+    "substrate": "pwl",
+    "zero_tol": 1e-12,
+    "nnz_tol": 1e-12,
+    "output_difference_tol": 1e-09,
+    "snap_tol": 1e-06,
+    "dead_threshold": 1e-10,
+    "xor_floor": {
+      "network": "xor3_A",
+      "n_draws": 20,
+      "seed": 42
+    },
+    "boolnet_data_root": "$HYDRA_BOOLNET_DATA"
+  },
+  "files": [
+    {
+      "name": "fig8_meta.json",
+      "sha256": "7416cfb9939636fb8cf560f0e1418efc7b3fca208c2f51fcf610ba55b794c82d",
+      "keys": [
+        "8a",
+        "8b"
+      ]
+    },
+    {
+      "name": "fig8a_local_duplication.csv",
+      "sha256": "e52b92e8bda0b59aaf14353b623adbb2d4ff48dccebc0fbf9ad9370a6530cdb7",
+      "rows": 2000
+    },
+    {
+      "name": "fig8b_matched.csv",
+      "sha256": "d18ef9e18b4d2f8e295fb2e0d98375e54014b0e842468537445a9dc6d789820e",
+      "rows": 2000
+    },
+    {
+      "name": "fig8b_sij_distributions.csv",
+      "sha256": "39cedfd58f59202e16ffaf6324462a19985d19ebdefc1a2e586f184088d85185",
+      "rows": 8
+    }
+  ]
+}

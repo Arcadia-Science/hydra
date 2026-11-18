@@ -1,0 +1,250 @@
+[
+  {
+    "label": "phase3_AND_or_N2rewired_brokenXOR_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.3118000030517578,
+      "std": 0.46322861313819885,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.3118
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.25220000743865967,
+      "std": 0.43427544832229614,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.2522
+    },
+    "B_path_node9": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "symmetry_mean_abs_diff": 0.3118000030517578,
+    "symmetry_max_abs_diff": 1.0,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.25220000743865967
+  },
+  {
+    "label": "phase3_AND_or_N2rewired_brokenXOR_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.316013902425766,
+      "std": 0.23834465444087982,
+      "min": 0.12354695796966553,
+      "max": 0.90916907787323,
+      "frac_gt_0.5": 0.2361
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.29069727659225464,
+      "std": 0.2114846110343933,
+      "min": 0.09131719172000885,
+      "max": 0.8746049404144287,
+      "frac_gt_0.5": 0.194
+    },
+    "B_path_node9": {
+      "mean": 0.04057328402996063,
+      "std": 0.08748475462198257,
+      "min": 0.0022894334979355335,
+      "max": 0.7644407153129578,
+      "frac_gt_0.5": 0.0099
+    },
+    "symmetry_mean_abs_diff": 0.25508734583854675,
+    "symmetry_max_abs_diff": 0.8697723746299744,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.19051291048526764
+  },
+  {
+    "label": "phase3_AND_or_N2rewired_brokenOR_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.3118000030517578,
+      "std": 0.46322861313819885,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.3118
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.3118000030517578,
+      "std": 0.46322861313819885,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.3118
+    },
+    "B_path_node9": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "symmetry_mean_abs_diff": 0.25220000743865967,
+    "symmetry_max_abs_diff": 1.0,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.25220000743865967
+  },
+  {
+    "label": "phase3_AND_or_N2rewired_brokenOR_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.3500404953956604,
+      "std": 0.2805987000465393,
+      "min": 0.1245114803314209,
+      "max": 0.9912132620811462,
+      "frac_gt_0.5": 0.2618
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.33147770166397095,
+      "std": 0.2615807056427002,
+      "min": 0.09361708164215088,
+      "max": 0.9847662448883057,
+      "frac_gt_0.5": 0.251
+    },
+    "B_path_node9": {
+      "mean": 0.04057328402996063,
+      "std": 0.08748475462198257,
+      "min": 0.0022894334979355335,
+      "max": 0.7644407153129578,
+      "frac_gt_0.5": 0.0099
+    },
+    "symmetry_mean_abs_diff": 0.2909044325351715,
+    "symmetry_max_abs_diff": 0.9183039665222168,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.22190096974372864
+  },
+  {
+    "label": "phase3_AND_mean_N2rewired_brokenXOR_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.0,
+      "std": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "frac_gt_0.5": 0.0
+    },
+    "near_constant_flag": true,
+    "A_path_node8": {
+      "mean": 0.25220000743865967,
+      "std": 0.43427544832229614,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.2522
+    },
+    "B_path_node9": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "symmetry_mean_abs_diff": 0.3118000030517578,
+    "symmetry_max_abs_diff": 1.0,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.05959999933838844
+  },
+  {
+    "label": "phase3_AND_mean_N2rewired_brokenXOR_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.16563527286052704,
+      "std": 0.12528392672538757,
+      "min": 0.04684482514858246,
+      "max": 0.5201187133789062,
+      "frac_gt_0.5": 0.0023
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.29069727659225464,
+      "std": 0.2114846110343933,
+      "min": 0.09131719172000885,
+      "max": 0.8746049404144287,
+      "frac_gt_0.5": 0.194
+    },
+    "B_path_node9": {
+      "mean": 0.04057328402996063,
+      "std": 0.08748475462198257,
+      "min": 0.0022894334979355335,
+      "max": 0.7644407153129578,
+      "frac_gt_0.5": 0.0099
+    },
+    "symmetry_mean_abs_diff": 0.25508734583854675,
+    "symmetry_max_abs_diff": 0.8697723746299744,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.12755638360977173
+  },
+  {
+    "label": "phase3_AND_mean_N2rewired_brokenOR_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.3118000030517578,
+      "std": 0.46322861313819885,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.3118
+    },
+    "B_path_node9": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "symmetry_mean_abs_diff": 0.25220000743865967,
+    "symmetry_max_abs_diff": 1.0,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.0
+  },
+  {
+    "label": "phase3_AND_mean_N2rewired_brokenOR_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.1860255002975464,
+      "std": 0.15874305367469788,
+      "min": 0.04799477010965347,
+      "max": 0.8746035099029541,
+      "frac_gt_0.5": 0.0458
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.33147770166397095,
+      "std": 0.2615807056427002,
+      "min": 0.09361708164215088,
+      "max": 0.9847662448883057,
+      "frac_gt_0.5": 0.251
+    },
+    "B_path_node9": {
+      "mean": 0.04057328402996063,
+      "std": 0.08748475462198257,
+      "min": 0.0022894334979355335,
+      "max": 0.7644407153129578,
+      "frac_gt_0.5": 0.0099
+    },
+    "symmetry_mean_abs_diff": 0.2909044325351715,
+    "symmetry_max_abs_diff": 0.9183039665222168,
+    "AB_stats_match_flag": false,
+    "shared_inputs_with_N2rewired": true,
+    "target_mean_abs_diff_vs_N2rewired": 0.14534863829612732
+  }
+]

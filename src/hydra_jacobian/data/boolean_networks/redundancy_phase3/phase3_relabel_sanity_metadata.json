@@ -1,0 +1,113 @@
+{
+  "base_network": "data/redundancy_phase2/phase2_AND_mean_N2.json",
+  "variant": "N2_relabeled",
+  "G_type": "AND",
+  "combiner_type": "MEAN",
+  "target_node": 10,
+  "n_nodes": 15,
+  "relabeling_sigma_old_to_new": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    6,
+    9,
+    8,
+    10,
+    13,
+    12,
+    11,
+    14
+  ],
+  "swaps": [
+    [
+      6,
+      7
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      11,
+      13
+    ]
+  ],
+  "parent_order": "original operand order preserved: parents(sigma(i)) = [sigma(p) for p in parents(i)]",
+  "experimental_role": "pure node relabeling; computation identical (equivalence sanity check)",
+  "n_samples": 10000,
+  "seed": 42,
+  "input_distribution": "uniform",
+  "data_checks": {
+    "discrete": {
+      "inputs_identical_by_column": true,
+      "phase2_npz_reproduced": true,
+      "target_max_abs_diff": 0.0,
+      "all_computed_nodes_max_abs_diff_under_sigma": 0.0
+    },
+    "continuous": {
+      "inputs_identical_by_column": true,
+      "phase2_npz_reproduced": true,
+      "target_max_abs_diff": 0.0,
+      "all_computed_nodes_max_abs_diff_under_sigma": 0.0
+    }
+  },
+  "truth_table_corner_order": [
+    "0000",
+    "0001",
+    "0010",
+    "0011",
+    "0100",
+    "0101",
+    "0110",
+    "0111",
+    "1000",
+    "1001",
+    "1010",
+    "1011",
+    "1100",
+    "1101",
+    "1110",
+    "1111"
+  ],
+  "truth_table_original": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "truth_table_relabeled": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1
+  ],
+  "truth_table_identical": true
+}

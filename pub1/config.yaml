@@ -1,0 +1,8 @@
+# pub 1 data configuration. Status: SCAFFOLD (values not set).
+widths: []
+seeds: []
+n_inputs: null
+epsilon_polytope: null
+floor_n_draws: null
+floor_quantile: null
+boolnet_data_root: null  # resolved at runtime from env (HYDRA_BOOLNET_DATA)

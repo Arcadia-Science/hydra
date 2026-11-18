@@ -1,0 +1,418 @@
+[
+  {
+    "label": "phase2_XOR_or_N1shared_discrete",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.5008000135421753,
+      "std": 0.49999934434890747,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_or_N1shared_continuous",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.5009760856628418,
+      "std": 0.1172042042016983,
+      "min": 0.16096723079681396,
+      "max": 0.8360406160354614,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_or_N1minimal_discrete",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.5008000135421753,
+      "std": 0.49999934434890747,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_or_N1minimal_continuous",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.5006966590881348,
+      "std": 0.0781022310256958,
+      "min": 0.19713211059570312,
+      "max": 0.7981918454170227,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_or_N2_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.7562000155448914,
+      "std": 0.42937344312667847,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.7562
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.5008000135421753,
+      "std": 0.49999934434890747,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.5008
+    },
+    "B_path_node9": {
+      "mean": 0.49959999322891235,
+      "std": 0.4999998211860657,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.4996
+    },
+    "symmetry_mean_abs_diff": 0.5120000243186951,
+    "symmetry_max_abs_diff": 1.0
+  },
+  {
+    "label": "phase2_XOR_or_N2_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.7500329613685608,
+      "std": 0.09867095947265625,
+      "min": 0.2402491569519043,
+      "max": 0.980108916759491,
+      "frac_gt_0.5": 0.9637
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.5009760856628418,
+      "std": 0.1172042042016983,
+      "min": 0.16096723079681396,
+      "max": 0.8360406160354614,
+      "frac_gt_0.5": 0.5008
+    },
+    "B_path_node9": {
+      "mean": 0.4987642467021942,
+      "std": 0.0755963996052742,
+      "min": 0.19867320358753204,
+      "max": 0.7972292900085449,
+      "frac_gt_0.5": 0.4987
+    },
+    "symmetry_mean_abs_diff": 0.08555838465690613,
+    "symmetry_max_abs_diff": 0.6352910995483398
+  },
+  {
+    "label": "phase2_XOR_mean_N1shared_discrete",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.5008000135421753,
+      "std": 0.49999934434890747,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_mean_N1shared_continuous",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.5009760856628418,
+      "std": 0.1172042042016983,
+      "min": 0.16096723079681396,
+      "max": 0.8360406160354614,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_mean_N1minimal_discrete",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.5008000135421753,
+      "std": 0.49999934434890747,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_mean_N1minimal_continuous",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.5006966590881348,
+      "std": 0.0781022310256958,
+      "min": 0.19713211059570312,
+      "max": 0.7981918454170227,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_XOR_mean_N2_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.24420000612735748,
+      "std": 0.42961186170578003,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.2442
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.5008000135421753,
+      "std": 0.49999934434890747,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.5008
+    },
+    "B_path_node9": {
+      "mean": 0.49959999322891235,
+      "std": 0.4999998211860657,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.4996
+    },
+    "symmetry_mean_abs_diff": 0.5120000243186951,
+    "symmetry_max_abs_diff": 1.0
+  },
+  {
+    "label": "phase2_XOR_mean_N2_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.4998701512813568,
+      "std": 0.06915445625782013,
+      "min": 0.1798202097415924,
+      "max": 0.8008960485458374,
+      "frac_gt_0.5": 0.5008
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.5009760856628418,
+      "std": 0.1172042042016983,
+      "min": 0.16096723079681396,
+      "max": 0.8360406160354614,
+      "frac_gt_0.5": 0.5008
+    },
+    "B_path_node9": {
+      "mean": 0.4987642467021942,
+      "std": 0.0755963996052742,
+      "min": 0.19867320358753204,
+      "max": 0.7972292900085449,
+      "frac_gt_0.5": 0.4987
+    },
+    "symmetry_mean_abs_diff": 0.08555838465690613,
+    "symmetry_max_abs_diff": 0.6352910995483398
+  },
+  {
+    "label": "phase2_AND_or_N1shared_discrete",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_or_N1shared_continuous",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.05866144970059395,
+      "std": 0.10745358467102051,
+      "min": 0.002381781116127968,
+      "max": 0.798065721988678,
+      "frac_gt_0.5": 0.0179
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_or_N1minimal_discrete",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_or_N1minimal_continuous",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.06049567088484764,
+      "std": 0.10128064453601837,
+      "min": 2.3734579372103326e-05,
+      "max": 0.7313300967216492,
+      "frac_gt_0.5": 0.0114
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_or_N2_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "B_path_node9": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "symmetry_mean_abs_diff": 0.0,
+    "symmetry_max_abs_diff": 0.0
+  },
+  {
+    "label": "phase2_AND_or_N2_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.13163752853870392,
+      "std": 0.1106419488787651,
+      "min": 0.09380835294723511,
+      "max": 0.9708538055419922,
+      "frac_gt_0.5": 0.0262
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.05866144970059395,
+      "std": 0.10745358467102051,
+      "min": 0.002381781116127968,
+      "max": 0.798065721988678,
+      "frac_gt_0.5": 0.0179
+    },
+    "B_path_node9": {
+      "mean": 0.0269320011138916,
+      "std": 0.07203750312328339,
+      "min": 0.002259194850921631,
+      "max": 0.7274929285049438,
+      "frac_gt_0.5": 0.0061
+    },
+    "symmetry_mean_abs_diff": 0.03172944486141205,
+    "symmetry_max_abs_diff": 0.31307074427604675
+  },
+  {
+    "label": "phase2_AND_mean_N1shared_discrete",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_mean_N1shared_continuous",
+    "target_node": 8,
+    "target_stats": {
+      "mean": 0.05866144970059395,
+      "std": 0.10745358467102051,
+      "min": 0.002381781116127968,
+      "max": 0.798065721988678,
+      "frac_gt_0.5": 0.0179
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_mean_N1minimal_discrete",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_mean_N1minimal_continuous",
+    "target_node": 4,
+    "target_stats": {
+      "mean": 0.06049567088484764,
+      "std": 0.10128064453601837,
+      "min": 2.3734579372103326e-05,
+      "max": 0.7313300967216492,
+      "frac_gt_0.5": 0.0114
+    },
+    "near_constant_flag": false
+  },
+  {
+    "label": "phase2_AND_mean_N2_discrete",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "B_path_node9": {
+      "mean": 0.05959999933838844,
+      "std": 0.2367442399263382,
+      "min": 0.0,
+      "max": 1.0,
+      "frac_gt_0.5": 0.0596
+    },
+    "symmetry_mean_abs_diff": 0.0,
+    "symmetry_max_abs_diff": 0.0
+  },
+  {
+    "label": "phase2_AND_mean_N2_continuous",
+    "target_node": 10,
+    "target_stats": {
+      "mean": 0.042796723544597626,
+      "std": 0.08831700682640076,
+      "min": 0.002321053296327591,
+      "max": 0.7627793550491333,
+      "frac_gt_0.5": 0.0104
+    },
+    "near_constant_flag": false,
+    "A_path_node8": {
+      "mean": 0.05866144970059395,
+      "std": 0.10745358467102051,
+      "min": 0.002381781116127968,
+      "max": 0.798065721988678,
+      "frac_gt_0.5": 0.0179
+    },
+    "B_path_node9": {
+      "mean": 0.0269320011138916,
+      "std": 0.07203750312328339,
+      "min": 0.002259194850921631,
+      "max": 0.7274929285049438,
+      "frac_gt_0.5": 0.0061
+    },
+    "symmetry_mean_abs_diff": 0.03172944486141205,
+    "symmetry_max_abs_diff": 0.31307074427604675
+  }
+]

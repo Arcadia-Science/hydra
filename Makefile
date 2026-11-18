@@ -1,0 +1,44 @@
+.PHONY: test lint typecheck clean part1-data part2-data part3-data all-data pub-check
+
+test:
+	pytest
+
+lint:
+	ruff check src tests pub1 scripts
+
+typecheck:
+	mypy src
+
+clean:
+	rm -rf .pytest_cache .mypy_cache .ruff_cache build dist
+	find . -type d -name __pycache__ -prune -exec rm -rf {} +
+
+PY ?= python
+
+part1-data:
+	$(PY) -m pub1.part1_xnor.train --activation relu --widths 32
+	$(PY) -m pub1.part1_xnor.fig2_data
+	$(PY) -m pub1.part1_xnor.fig3_data
+	$(PY) -m pub1.part1_xnor.fig4_data
+
+part2-data:
+	$(PY) -m pub1.part2_boolean.fig5_data
+	$(PY) -m pub1.part2_boolean.fig6_data.export
+	$(PY) -m pub1.part2_boolean.fig6_data.export_duplicate_ablation
+	$(PY) -m pub1.part2_boolean.fig6_data.plot
+	$(PY) -m pub1.part2_boolean.fig7_data.export
+	$(PY) -m pub1.part2_boolean.fig7_data.plot
+	$(PY) -m pub1.part2_boolean.fig8_data.export
+	$(PY) -m pub1.part2_boolean.fig8_data.plot
+	$(PY) -m pub1.part2_boolean.table1_data
+
+part3-data:
+	$(PY) -m pub1.part3_ablation.fig9_data
+	$(PY) -m pub1.part3_ablation.fig10_11_12_data.export
+	$(PY) -m pub1.part3_ablation.fig10_11_12_data.export_orthogonal_overturn
+	$(PY) -m pub1.part3_ablation.fig10_11_12_data.plot
+
+all-data: part1-data part2-data part3-data
+
+pub-check: all-data
+	pytest tests/test_pub_claims.py
