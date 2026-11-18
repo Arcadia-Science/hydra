@@ -70,7 +70,7 @@
     {
       "key": "fig4/d_max_mode_deviation_from_axis_deg",
       "phrase": "'they point along the axes (0°, 90°, 180°, and 270°)'",
-      "rationale": "1.5° = 3 steps of the 0.5° (720-point) mode grid; equal to the observed maximum (plus 1e-9 for float rounding), so it is a regression bound, not an independent cutoff. Methods edit #12 states the 1.5°."
+      "rationale": "The pub states it as 'within 2°' of the axes (Methods edit #12). Observed maximum 1.5° (3 steps of the 0.5°, 720-point mode grid)."
     },
     {
       "key": "fig4/e_relu_plateau_min",
