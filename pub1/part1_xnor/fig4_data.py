@@ -9,7 +9,7 @@ Canonical source(s) in the original research code:
     regenerated with the Methods procedure (hydra_jacobian.modes) on the shared inputs (decision 2026-11-04; the display path
     is not ported)
   - notebooks/field_stability_calibration.ipynb  — Fig 4e; recomputed on the shared inputs with the joint w*
-    (hydra_jacobian.capacity; decision 2026-11-04, Methods edit #17)
+    (hydra_jacobian.capacity; decision 2026-11-04)
   - Jacobian fields (a, b) and the density curves (d): NEW producers (no saved original)
 
 Reads: $HYDRA_MODELS via pub1.part1_xnor.train (ReLU W in {2, 4, 6, 8, 10, 12, 16, 24, 32, 48}, SiLU W in {2, ..., 24},
@@ -143,9 +143,9 @@ def main() -> None:
     rp, sp = plateau["relu"].values(), plateau["silu"].values()
     write_claims(FIGURE, [
         claim("ab_width_range_relu", "{}-{}".format(*meta["width_ranges"]["relu"]),
-              "Text line 120: 'We swept the hidden layer width from 4 to 24 neurons' (Methods edits #1, #4)"),
+              "Text line 120: 'We swept the hidden layer width from 4 to 24 neurons' (pub text revision, notes not distributed)"),
         claim("ab_width_range_silu", "{}-{}".format(*meta["width_ranges"]["silu"]),
-              "Text line 120 and SiLU paragraph: '[2 or 4] to 24' (Methods edit #4)"),
+              "Text line 120 and SiLU paragraph: '[2 or 4] to 24' (pub text revision, notes not distributed)"),
         claim("ab_seeds_per_width", len(SEEDS), "Text line 120: 'training five seeds at each width'"),
         claim("c_pc_increases_monotonically", f4["monotonic_fig4c_widths"], lc + ": 'increased monotonically'"),
         claim("c_pc_increases_monotonically_all_widths", f4["monotonic_all_widths"], lc),
@@ -157,8 +157,8 @@ def main() -> None:
         claim("d_max_mode_deviation_from_axis_deg", meta["fig4d"]["max_axis_deviation_deg"], ld + " (tolerance 1.5°)"),
         claim("d_relu_P_4_at_every_width_from_8", all(v == 4 for k, ps in p_relu.items() if int(k[1:]) >= 8 for v in ps),
               "Text line 122: 'the number of dominant Jacobian directions stays the same as width increases'"),
-        claim("e_w_star_relu", wstar["relu"], le + ": 'stop changing at around eight neurons per layer' (Methods edit #17)"),
-        claim("e_w_star_silu", wstar["silu"], "Methods edit #17 / #18 (SiLU w* = 4)"),
+        claim("e_w_star_relu", wstar["relu"], le + ": 'stop changing at around eight neurons per layer'"),
+        claim("e_w_star_silu", wstar["silu"], "Pub text revision, notes not distributed (SiLU w* = 4)"),
         claim("e_relu_plateau_min", min(rp), le + ": 'plateauing … at a small nonzero value for ReLU'"),
         claim("e_relu_plateau_max", max(rp), le),
         claim("e_silu_plateau_max", max(sp), le + ": 'plateauing near zero for SiLU'"),

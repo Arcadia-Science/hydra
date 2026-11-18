@@ -1,5 +1,5 @@
 {
-  "_doc": "Pub-stated values for tests/test_pub_claims.py. match: exact | decimals:<n> (round to n decimals) | percent (value is a fraction; round(100*value) == pub_value) | abs:<tol> | ge | le | approx_rel:<tol>. Keys are <figure>/<claim name>. Optional 'note': why a qualitative statement got the threshold it has, or the proposed Methods edit it depends on.",
+  "_doc": "Pub-stated values for tests/test_pub_claims.py. match: exact | decimals:<n> (round to n decimals) | percent (value is a fraction; round(100*value) == pub_value) | abs:<tol> | ge | le | approx_rel:<tol>. Keys are <figure>/<claim name>. Optional 'note': why a qualitative statement got the threshold it has, or the proposed pub text revision it depends on.",
   "claims": {
     "fig10_11_12/P_changed_all_first_layer_W8": {
       "pub_value": true,
@@ -120,27 +120,27 @@
     "fig2/relu_jacobian_cosine_median": {
       "pub_value": 0.89,
       "match": "decimals:2",
-      "note": "Methods edit #19 (proposed)"
+      "note": "proposed pub text revision (notes not distributed)"
     },
     "fig2/relu_output_mse_median": {
       "pub_value": 0.005,
       "match": "decimals:3",
-      "note": "Methods edit #19 (proposed)"
+      "note": "proposed pub text revision (notes not distributed)"
     },
     "fig2/relu_r2_median": {
       "pub_value": 0.96,
       "match": "decimals:2",
-      "note": "Methods edit #19 (proposed)"
+      "note": "proposed pub text revision (notes not distributed)"
     },
     "fig2/silu_jacobian_cosine_min": {
       "pub_value": 0.9999,
       "match": "ge",
-      "note": "Methods edit #19 (proposed)"
+      "note": "proposed pub text revision (notes not distributed)"
     },
     "fig2/silu_output_mse_max": {
       "pub_value": 1e-05,
       "match": "le",
-      "note": "Methods edit #19 (proposed)"
+      "note": "proposed pub text revision (notes not distributed)"
     },
     "fig3/b_analytical_sij": {
       "pub_value": 0.975,
@@ -157,7 +157,7 @@
     "fig3/b_pair_angle_apart_deg": {
       "pub_value": 13,
       "match": "decimals:0",
-      "note": "pub text says 12° (truncated 12.73°); Methods edit #26"
+      "note": "pub text says 12° (truncated 12.73°)"
     },
     "fig3/b_pair_opposite_diagonal_sides": {
       "pub_value": true,
@@ -195,12 +195,12 @@
     "fig4/ab_width_range_relu": {
       "pub_value": "2-48",
       "match": "exact",
-      "note": "pub text says 4 to 24; Methods edits #1, #4 (ReLU W = 32, 48 appear only in Fig 4c)"
+      "note": "pub text says 4 to 24 (pub text revision, notes not distributed); ReLU W = 32, 48 appear only in Fig 4c"
     },
     "fig4/ab_width_range_silu": {
       "pub_value": "2-24",
       "match": "exact",
-      "note": "Methods edit #4"
+      "note": "pub text revision (notes not distributed)"
     },
     "fig4/c_pc_increases_monotonically": {
       "pub_value": true,
@@ -251,12 +251,12 @@
     "fig4/e_w_star_relu": {
       "pub_value": 8,
       "match": "exact",
-      "note": "joint w*, Methods edit #17"
+      "note": "joint w* criterion"
     },
     "fig4/e_w_star_silu": {
       "pub_value": 4,
       "match": "exact",
-      "note": "Methods edit #17"
+      "note": "joint w* criterion"
     },
     "fig5/mechanically_possible_combinations": {
       "pub_value": 9,
@@ -309,27 +309,27 @@
     "fig6_duplicate_ablation/and_mean_dup_ablate_A_max_abs_J_minus_half_J": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for Methods edit #29: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_A_max_abs_dU": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for Methods edit #29: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_dW": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for Methods edit #29: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_max_abs_J_minus_half_J": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for Methods edit #29: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_max_abs_dU": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for Methods edit #29: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_or_dup_ablate_A_max_abs_dJ": {
       "pub_value": 0,
@@ -360,7 +360,7 @@
     "fig7/b_frac_rerouted": {
       "pub_value": 70,
       "match": "percent",
-      "note": "pub says 'nearly every input'; proposed wording (Methods edit #25) states 70%"
+      "note": "pub says 'nearly every input'; a proposed pub text revision (notes not distributed) states 70%"
     },
     "fig7/b_median_matched_sij": {
       "pub_value": 0.33,
