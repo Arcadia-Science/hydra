@@ -217,9 +217,9 @@
       "match": "exact"
     },
     "fig4/d_max_mode_deviation_from_axis_deg": {
-      "pub_value": 1.500000001,
+      "pub_value": 2,
       "match": "le",
-      "note": "qualitative ('along the axes'); 1.5° = 3 steps of the 720-point grid (was tests/test_pub_numbers.py)"
+      "note": "qualitative ('they point along the axes (0°, 90°, 180°, and 270°)', stated to the degree); within 2° of an axis. Observed 1.5° (3 steps of the 720-point grid); was ≤ 1.5° + 1e-9, a regression bound equal to the observed value."
     },
     "fig4/d_modes_along_axes": {
       "pub_value": true,

@@ -49,7 +49,7 @@ def test_all_networks_match_originals(golden, nets, x):
         U, live = unit_jacobians(jac(nets, key, x), dead_threshold=1e-6)
         assert live.sum() == int(golden[f"{key}_n_live"]), key
         m = modes.functional_polytopes(U)
-        np.testing.assert_array_equal(m.centers, golden[f"{key}_centers"], err_msg=key)
+        np.testing.assert_allclose(m.centers, golden[f"{key}_centers"], rtol=0, atol=ATOL, err_msg=key)
         np.testing.assert_allclose(m.masses, golden[f"{key}_masses"], rtol=0, atol=ATOL, err_msg=key)
         assert m.bandwidth == pytest.approx(float(golden[f"{key}_bandwidth"]), abs=ATOL), key
 
@@ -121,7 +121,7 @@ def test_per_input_equals_per_polytope_weighted():
     u_poly = at_angles([5, 95, 200], 1)
     a = modes.functional_polytopes(u_inputs, bandwidth=0.15)
     b = modes.functional_polytopes(u_poly, weights=np.array([0.6, 0.2, 0.2]), bandwidth=0.15)
-    np.testing.assert_array_equal(a.centers, b.centers)
+    np.testing.assert_allclose(a.centers, b.centers, rtol=0, atol=ATOL)
     np.testing.assert_allclose(a.masses, b.masses, atol=ATOL)
 
 

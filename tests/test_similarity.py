@@ -109,7 +109,7 @@ def test_xnor_analytical_jacobians():
 def test_pairwise_sij_symmetric_unit_diagonal():
     U, _ = unit_jacobians(np.random.default_rng(1).standard_normal((60, 5)))
     S = pairwise_sij(U)
-    np.testing.assert_array_equal(S, S.T)
+    np.testing.assert_allclose(S, S.T, rtol=0, atol=ATOL)
     np.testing.assert_allclose(np.diag(S), 1.0, rtol=0, atol=ATOL)
 
 
@@ -117,7 +117,7 @@ def test_sij_values_length_and_order():
     U, _ = unit_jacobians(np.random.default_rng(2).standard_normal((37, 3)))
     vals = sij_values(U)
     assert vals.shape == (37 * 36 // 2,)
-    np.testing.assert_array_equal(vals, pairwise_sij(U)[np.triu_indices(37, 1)])
+    np.testing.assert_allclose(vals, pairwise_sij(U)[np.triu_indices(37, 1)], rtol=0, atol=ATOL)
 
 
 def test_sij_values_chunked_equals_dense():

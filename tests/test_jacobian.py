@@ -94,7 +94,7 @@ def test_relu_jacobian_is_scale_invariant(golden):
 @pytest.mark.parametrize("act", ACTS)
 def test_chunked_equals_unchunked(golden, act):
     m, x = net(golden, act), golden["inputs"][:2_500]
-    np.testing.assert_array_equal(model_jacobians(m, x, chunk=1000), model_jacobians(m, x))
+    np.testing.assert_allclose(model_jacobians(m, x, chunk=1000), model_jacobians(m, x), rtol=0, atol=ATOL)
 
 
 def test_model_jacobians_does_not_modify_model(golden):

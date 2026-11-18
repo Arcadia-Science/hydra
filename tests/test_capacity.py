@@ -14,6 +14,31 @@ ATOL = 1e-12
 FIX = Path(__file__).parent / "fixtures"
 SEEDS = [0, 1, 2, 3, 4]
 FIG4E_WIDTHS = [2, 4, 6, 8, 10, 12, 16, 24]
+# A field whose Jacobian matrix is numerically rank-deficient (sigma_min / sigma_max below RANK_TOL) has a top-2
+# subspace whose second direction is set by rounding, so its Grassmannian distance differs across platforms (BLAS, CPU)
+# by up to the full range: a 1e-13 relative perturbation moves these pairs by 1e-5 to 1.0, and every other pair by
+# under 3e-12. Parity is checked to ATOL only for well-conditioned pairs; the rank-deficient ones (all ReLU W = 2, from
+# seed 3's rank-1 raw field and rank-1 unit fields) are pinned below so the exclusion cannot grow silently.
+RANK_TOL = 1e-10
+# Well-conditioned pairs: the distance is sqrt(k - ||.||^2), so small distances amplify rounding by cancellation
+# (CI: 8.1e-4 differed by 1.9e-12, 2.3e-9 relative). Parity is relative for distances, with an ATOL floor.
+RTOL_GRASS = 1e-6
+RANK_DEFICIENT = {
+    False: {("relu", 2, 0, 3), ("relu", 2, 1, 3), ("relu", 2, 2, 3), ("relu", 2, 3, 4)},
+    True: {("relu", 2, 0, 2), ("relu", 2, 0, 3), ("relu", 2, 0, 4), ("relu", 2, 1, 3), ("relu", 2, 2, 3),
+           ("relu", 2, 3, 4)},
+}
+
+
+def rank_deficient(J_a: np.ndarray, J_b: np.ndarray, unit: bool, dead_threshold: float = 1e-6) -> bool:
+    """True if either field (as grassmannian_distance sees it) has sigma_min / sigma_max < RANK_TOL."""
+    a, b = J_a.reshape(len(J_a), -1), J_b.reshape(len(J_b), -1)
+    if unit:
+        na, nb = np.linalg.norm(a, axis=1), np.linalg.norm(b, axis=1)
+        keep = (na >= dead_threshold) & (nb >= dead_threshold)
+        a, b = a[keep] / na[keep, None], b[keep] / nb[keep, None]
+    ratios = [(s := np.linalg.svd(m, compute_uv=False))[-1] / s[0] for m in (a, b)]
+    return min(ratios) < RANK_TOL
 
 
 @pytest.fixture(scope="module")
@@ -41,16 +66,23 @@ def distances(fields):
 # ---------------------------------------------------------------- parity with hydra/
 
 
-def test_distances_match_original_and_stored_fig4e_values(golden, distances):
+def test_distances_match_original_and_stored_fig4e_values(golden, fields, distances):
+    deficient = set()
     for (act, w), d in distances.items():
         assert len(d) == 10
         for (a, b), v in d.items():
-            assert v == pytest.approx(float(golden[f"grass_{act}_w{w}_{a}{b}"]), abs=ATOL), (act, w, a, b)
+            if rank_deficient(fields[(act, w)][a], fields[(act, w)][b], unit=False):
+                deficient.add((act, w, a, b))
+                assert 0.0 <= v <= np.sqrt(2) + ATOL, (act, w, a, b)
+                continue
+            assert v == pytest.approx(float(golden[f"grass_{act}_w{w}_{a}{b}"]), rel=RTOL_GRASS, abs=ATOL), (act, w, a, b)
             if w in FIG4E_WIDTHS:
-                assert v == pytest.approx(float(golden[f"stored_grass_{act}_w{w}_{a}{b}"]), abs=ATOL)
+                assert v == pytest.approx(float(golden[f"stored_grass_{act}_w{w}_{a}{b}"]), rel=RTOL_GRASS, abs=ATOL)
+    assert deficient == RANK_DEFICIENT[False]
 
 
 def test_unit_variant_matches_recorded_what_if(golden, fields):
+    deficient = set()
     for (act, w), js in fields.items():
         for a, b in [(a, b) for a in SEEDS for b in SEEDS if a < b]:
             expected = float(golden[f"ugrass_{act}_w{w}_{a}{b}"])
@@ -60,7 +92,13 @@ def test_unit_variant_matches_recorded_what_if(golden, fields):
                 with pytest.raises(ValueError, match="live in both"):
                     cap.grassmannian_distance(js[a], js[b], unit=True)
                 continue
-            assert cap.grassmannian_distance(js[a], js[b], unit=True) == pytest.approx(expected, abs=ATOL)
+            v = cap.grassmannian_distance(js[a], js[b], unit=True)
+            if rank_deficient(js[a], js[b], unit=True):
+                deficient.add((act, w, a, b))
+                assert 0.0 <= v <= np.sqrt(2) + ATOL, (act, w, a, b)
+                continue
+            assert v == pytest.approx(expected, rel=RTOL_GRASS, abs=ATOL), (act, w, a, b)
+    assert deficient == RANK_DEFICIENT[True]
 
 
 def test_cosines_match_original_per_sample_cosine(golden, fields):

@@ -12,6 +12,9 @@ from hydra_jacobian import config, mlp
 from ._nets import BiasFreeMLP
 
 ATOL = 1e-12
+# Float32 training: results agree across platforms to ~1e-7 relative, not bit for bit (BLAS, CPU, torch build).
+RTOL_F32 = 1e-6
+ATOL_F32_WEIGHTS = 1e-7  # float32 epsilon scale, for weights near 0
 FIX = Path(__file__).parent / "fixtures"
 MODELS = config.models_dir()
 NEEDS_MODELS = pytest.mark.skipif(not (MODELS / "checkpoints").is_dir(),
@@ -26,14 +29,16 @@ def golden():
 # ---------------------------------------------------------------- parity with hydra/
 
 
-def test_training_reproduces_original_loop_bit_for_bit(golden):
+def test_training_reproduces_original_loop(golden):
     for i, r in enumerate(json.loads(str(golden["runs_meta"]))):
         res = mlp.train(r["width"], r["seed"], r["activation"],
                         mlp.TrainConfig(epochs=r["epochs"], patience=r["patience"]))
         assert res.epochs_run == int(golden[f"run{i}_epochs"]), r
-        assert res.train_mse == float(golden[f"run{i}_train_mse"]) and res.val_mse == float(golden[f"run{i}_val_mse"])
+        assert res.train_mse == pytest.approx(float(golden[f"run{i}_train_mse"]), rel=RTOL_F32), r
+        assert res.val_mse == pytest.approx(float(golden[f"run{i}_val_mse"]), rel=RTOL_F32), r
         for k, v in res.model.state_dict().items():
-            assert np.array_equal(v.numpy(), golden[f"run{i}_{k.replace('.', '_')}"]), (r, k)
+            np.testing.assert_allclose(v.numpy(), golden[f"run{i}_{k.replace('.', '_')}"], rtol=RTOL_F32,
+                                       atol=ATOL_F32_WEIGHTS, err_msg=f"{r} {k}")
 
 
 def test_early_stopping_path_covered(golden):
@@ -132,9 +137,12 @@ def test_inventory_matches_trained_widths():
 
 @NEEDS_MODELS
 @pytest.mark.parametrize("act, epochs", [("relu", 622), ("silu", 309)])
-def test_retraining_w16_seed0_is_bit_identical(act, epochs):
+def test_retraining_w16_seed0_matches_released(act, epochs):
+    """Bit-identical in the README environment (docs: retraining note); within float32 tolerance elsewhere."""
     stored, meta = mlp.load(mlp.checkpoint_path(act, 16, 0))
     res = mlp.train(16, 0, act)
-    assert res.epochs_run == epochs and res.val_mse == meta["val_mse"] and res.train_mse == meta["train_mse"]
+    assert res.epochs_run == epochs
+    assert res.val_mse == pytest.approx(meta["val_mse"], rel=RTOL_F32)
+    assert res.train_mse == pytest.approx(meta["train_mse"], rel=RTOL_F32)
     for a, b in zip(res.model.state_dict().values(), stored.state_dict().values()):
-        assert torch.equal(a, b)
+        np.testing.assert_allclose(a.numpy(), b.numpy(), rtol=RTOL_F32, atol=ATOL_F32_WEIGHTS)
