@@ -1,0 +1,66 @@
+{
+  "figure": "fig9",
+  "git_commit": "pre-release",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "widths": [
+      8,
+      16,
+      24
+    ],
+    "n_inputs": 10000,
+    "input_seed": 0,
+    "change_tolerance": 1e-12,
+    "dead_threshold": 1e-10,
+    "models": "$HYDRA_MODELS"
+  },
+  "files": [
+    {
+      "name": "fig9_ablations.csv",
+      "sha256": "8be5e89093c6f8d40222ad4e0dfe949dd92c5fce30e838fc09910f991ad5b2ea",
+      "rows": 480
+    },
+    {
+      "name": "fig9_meta.json",
+      "sha256": "ec822f6fd69b67bb435d8c17975f08b67437048c454382b7b5f34880c7318edf",
+      "keys": [
+        "Pc_jacobian_equals_patterns_all",
+        "every_active_polytope_changed",
+        "first_layer_changes_outside_halfplane",
+        "first_layer_never_active",
+        "min_abs_preactivation_l1",
+        "min_abs_preactivation_l2_excl_h1_zero",
+        "min_abs_preactivation_range",
+        "n_ablations",
+        "n_first_layer",
+        "n_inputs_all_l1_off_total",
+        "n_never_active",
+        "n_second_layer_active",
+        "never_active_layers",
+        "never_active_max_abs_dJ",
+        "polytope_wide_all",
+        "second_layer_all_exact",
+        "second_layer_max_error"
+      ]
+    },
+    {
+      "name": "fig9_networks.csv",
+      "sha256": "8675b2a63d2fa8397c98b8bcbff3d1f004c3954ee0ba2bc341df98efba18b300",
+      "rows": 15
+    }
+  ]
+}

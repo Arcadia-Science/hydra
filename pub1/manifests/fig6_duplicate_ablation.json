@@ -1,0 +1,44 @@
+{
+  "figure": "fig6_duplicate_ablation",
+  "git_commit": "pre-release",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "networks": {
+      "AND_or": "phase2_AND_or_N2",
+      "AND_mean": "phase2_AND_mean_N2"
+    },
+    "nodes": {
+      "A": 8,
+      "B": 9
+    },
+    "n_inputs": 2000,
+    "input_seed": 42,
+    "substrate": "pwl",
+    "dead_threshold": 1e-10,
+    "boolnet_data_root": "$HYDRA_BOOLNET_DATA"
+  },
+  "files": [
+    {
+      "name": "fig6_duplicate_ablation.csv",
+      "sha256": "9ca561ec7928803aae4f87afa2022d22a18ae801f990723754b35bf385004d46",
+      "rows": 4
+    },
+    {
+      "name": "fig6_duplicate_ablation_meta.json",
+      "sha256": "f34bb419473101ea42ce2fc1325ac356ece77b5e21f6c39da7a29f5f46e3b715",
+      "keys": [
+        "AND_mean_ablate_A",
+        "AND_mean_ablate_B",
+        "AND_or_ablate_A",
+        "AND_or_ablate_B"
+      ]
+    }
+  ]
+}

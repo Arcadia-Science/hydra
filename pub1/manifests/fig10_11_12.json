@@ -1,0 +1,88 @@
+{
+  "figure": "fig10_11_12",
+  "git_commit": "pre-release",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "widths": [
+      8,
+      16,
+      24
+    ],
+    "n_inputs": 10000,
+    "input_seed": 0,
+    "n_angles": 100000,
+    "eps": 1e-12,
+    "dead_threshold": 1e-10,
+    "n_dW_inputs": 2000,
+    "floor": {
+      "n_draws": 20,
+      "n_inputs": 2000,
+      "base_seed": 60000,
+      "quantile": 0.95
+    },
+    "models": "$HYDRA_MODELS"
+  },
+  "files": [
+    {
+      "name": "fig10_meta.json",
+      "sha256": "4fb1caf2c9ae1e50c1ceeba05ecd4a8575a3fa2fd42879c4abc652191dd5d655",
+      "keys": [
+        "P_changed",
+        "adjacent_bins",
+        "adjacent_pairs",
+        "adjacent_single_unit",
+        "angular_sweep",
+        "error_factor_median",
+        "hungarian_vs_nearest_differ_total",
+        "networks",
+        "per_W",
+        "primary",
+        "ring_sectors_unsampled_range"
+      ]
+    },
+    {
+      "name": "fig10a_polytope_pairs.csv",
+      "sha256": "785c86215fe40b47e80da27f929ad884564813d61f5d45b98444e1f161c5f93b",
+      "rows": 31320
+    },
+    {
+      "name": "fig10bc_polytopes.csv",
+      "sha256": "50f7e6b817f1370a40ab19d33b8bf5fb18c153a53d99ae3a1c23a522b288704a",
+      "rows": 58
+    },
+    {
+      "name": "fig10bc_staircase.csv",
+      "sha256": "ef3b33910244d6de7ecd6d11498e224af8f8e865cbd2578713ef606f88b7a3c6",
+      "rows": 2000
+    },
+    {
+      "name": "fig10d_polytopes_per_mode.csv",
+      "sha256": "868987465db015a1add9240afca1179d107a25fcf7db734d6721018d3d16dfd6",
+      "rows": 60
+    },
+    {
+      "name": "fig10e_active_units.csv",
+      "sha256": "3a7f64c9eb159ab33f0dd14da9d3674732015802a1a547be1dfb321def46366e",
+      "rows": 898
+    },
+    {
+      "name": "fig10fgh_ablations.csv",
+      "sha256": "682c2905187bd3e1f064bcc9f21eb7b7f076f0517a5902cb1459d4a2841123bd",
+      "rows": 480
+    }
+  ]
+}

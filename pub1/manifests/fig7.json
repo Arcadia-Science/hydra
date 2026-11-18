@@ -1,0 +1,52 @@
+{
+  "figure": "fig7",
+  "git_commit": "pre-release",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "n_inputs": 2000,
+    "input_seed": 42,
+    "substrate": "pwl",
+    "zero_tol": 1e-12,
+    "nnz_tol": 1e-12,
+    "output_difference_tol": 1e-09,
+    "snap_tol": 1e-06,
+    "ablate_value_OR": 0.0,
+    "boolnet_data_root": "$HYDRA_BOOLNET_DATA"
+  },
+  "files": [
+    {
+      "name": "fig7_meta.json",
+      "sha256": "6220c436fd5c2d9c07043bd7f9bbe3a7a21357e4948cd5f5a2abe6e9aa1cd8b4",
+      "keys": [
+        "panels"
+      ]
+    },
+    {
+      "name": "fig7ab_matched_sij.csv",
+      "sha256": "96d3fffe4590e02dac89de51dbe20e124bd162534fb3031e554bf299678ad3ed",
+      "rows": 4000
+    },
+    {
+      "name": "fig7c_jacobian_map.csv",
+      "sha256": "ff85f8b11ece7166d31872b1dd05fa41c33eabb7c12ee7768cc5dea5b4ff110a",
+      "rows": 2000
+    },
+    {
+      "name": "fig7d_confusion.csv",
+      "sha256": "42845104ee357e95d46387a82e8e333f1c017fce9fc4639622838109b3e80715",
+      "rows": 2000
+    },
+    {
+      "name": "fig7e_redundancy.csv",
+      "sha256": "cd6edd4d12b637b6295c0c0a445c4b1dc80b7545fb8f4e8db93b5b3880c49bd5",
+      "rows": 2000
+    }
+  ]
+}
