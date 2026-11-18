@@ -1,6 +1,6 @@
 {
   "figure": "fig2",
-  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "git_commit": "fc87ca77a2186a3d07f0f9ffc539a9ee8422c83a",
   "environment": {
     "torch": "2.12.0",
     "numpy": "2.4.4",
@@ -31,7 +31,7 @@
   "files": [
     {
       "name": "fig2_meta.json",
-      "sha256": "f5c918d109467023b5cd70d3152d8a602db3457ca21e25232228bb04dfa8f64f",
+      "sha256": "ae1fc506b92b765eaa1ee07ec01d1c5b7a89daad7c47e4baec896e59822df405",
       "keys": [
         "learned_function",
         "network",
@@ -51,8 +51,8 @@
     },
     {
       "name": "fig2f_learned_function.csv",
-      "sha256": "4fbfcfff74b670744bd5955cabcb23e4f58bc0598e6b392c0b0305f6901ecd9e",
-      "rows": 85
+      "sha256": "bd724615cdff01c2e15f71a5799112c53c790ca547b21fb8293a6938ebeb54a0",
+      "rows": 90
     },
     {
       "name": "fig2f_output_vs_target.csv",

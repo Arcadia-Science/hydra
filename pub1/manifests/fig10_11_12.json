@@ -1,6 +1,6 @@
 {
   "figure": "fig10_11_12",
-  "git_commit": "a07f662e2ce822d5fb5500f1a536cd1f1cf7eace",
+  "git_commit": "fc87ca77a2186a3d07f0f9ffc539a9ee8422c83a",
   "environment": {
     "torch": "2.12.0",
     "numpy": "2.4.4",
