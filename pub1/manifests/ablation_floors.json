@@ -1,0 +1,60 @@
+{
+  "figure": "ablation_floors",
+  "git_commit": "30f2660fe9c824c0f72f3df020b24382e4a6aef8",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "widths": [
+      8,
+      16,
+      24
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "n_dW_inputs": 2000,
+    "dead_threshold": 1e-10,
+    "floor": {
+      "n_draws": 20,
+      "n_inputs": 2000,
+      "base_seed": 60000,
+      "quantile": 0.95
+    },
+    "rule": "dW above floor if dW > max(intact floor, ablated floor)",
+    "models": "$HYDRA_MODELS"
+  },
+  "files": [
+    {
+      "name": "ablation_floors.csv",
+      "sha256": "fe75f39840df544334941ef05a474b5e0d2b65056f9381de40cf767867f1fc1e",
+      "rows": 480
+    },
+    {
+      "name": "ablation_floors_meta.json",
+      "sha256": "8853daa647e3f7f3ed3c962ff75d218c1fae3ab831430864cfd0552cb641d9b5",
+      "keys": [
+        "frac_ablated_floor_higher",
+        "intact_floors_scipy",
+        "median_floor_ratio",
+        "n_ablated_floor_equal",
+        "n_ablated_floor_equal_never_active",
+        "n_ablated_floor_higher",
+        "n_ablations",
+        "n_above_intact_floor",
+        "n_above_larger_floor",
+        "n_scipy_floors_ablated",
+        "verdicts_identical"
+      ]
+    }
+  ]
+}
