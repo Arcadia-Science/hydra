@@ -111,6 +111,44 @@ def sampling_floor(value_draws: Sequence[np.ndarray], quantile: float = 0.95) ->
     return FloorResult(floor=floor, pair_dws=pair_dws, n_draws=k, quantile=float(quantile))
 
 
+def sampling_floor_sorted(sorted_draws: Sequence[np.ndarray], quantile: float = 0.95) -> FloorResult:
+    """sampling_floor for equal-size draws that are already sorted ascending.
+
+    For two empirical distributions of the same size n, W1 is mean(|sort(a) - sort(b)|), so each draw is sorted once
+    instead of once per pair (scipy sorts both arrays on every call). Same pairs, order, and quantile as
+    sampling_floor; the two agree to about 1e-17 (summation order) (tests/test_distances.py). Ported from the
+    fast_floor of the Part 3 per-ablation floor revision; single_unit_ablation.floor_p95 used the same shortcut.
+
+    Args:
+        sorted_draws: one 1-D S_ij-value array per draw, each sorted ascending, all the same size (e.g. np.sort of
+            sij_values, with no dead inputs dropped unevenly between draws).
+        quantile: as sampling_floor.
+
+    Raises:
+        ValueError: as sampling_floor, plus draws of different sizes or a draw that is not sorted ascending.
+    """
+    if not 0.0 <= quantile <= 1.0:
+        raise ValueError(f"quantile must be in [0, 1], got {quantile}")
+    draws = []
+    for i, v in enumerate(sorted_draws):
+        try:
+            a = _check_values(v, f"sorted_draws[{i}]")
+        except ValueError as e:
+            raise ValueError(f"draw {i}: {e}") from None
+        if np.any(a[1:] < a[:-1]):
+            raise ValueError(f"draw {i} is not sorted ascending")
+        draws.append(a)
+    k = len(draws)
+    if k < 2:
+        raise ValueError(f"need at least 2 draws, got {k}")
+    sizes = {a.size for a in draws}
+    if len(sizes) != 1:
+        raise ValueError(f"draws differ in size ({sorted(sizes)}); use sampling_floor")
+    pair_dws = np.array([float(np.mean(np.abs(draws[i] - draws[j]))) for i, j in combinations(range(k), 2)])
+    floor = float(np.quantile(pair_dws, quantile, method="linear"))
+    return FloorResult(floor=floor, pair_dws=pair_dws, n_draws=k, quantile=float(quantile))
+
+
 def dw_ratio(dw_value: float, floor: float) -> float:
     """dW as a multiple of the sampling floor: dw_value / floor (how the pub reports dW).
 

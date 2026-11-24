@@ -15,7 +15,7 @@ Status: PORTED (from src/hydra_jac/model.py MLP (relu, silu), scripts/train_fiel
 build_and_train, src/hydra_jac/checkpoints.py format). hydra_jac/train.py and mlp_experiments/ are not ported:
 no pub-1 checkpoint was trained with them.
 
-Methods "Training" (all items match the code; port notes, not distributed): target f(a, b) = a * b; bias-free MLP, two hidden
+Methods "Training" (all items match the code; tests/test_cited_checks.py): target f(a, b) = a * b; bias-free MLP, two hidden
 layers of width W, scalar output; ReLU or SiLU; Adam, lr 1e-3, no weight decay; MSE; batch 128; up to 1,000 epochs
 with early stopping on validation MSE (patience 100, min delta 1e-7); float32 on CPU; torch.manual_seed(seed) before
 data generation, model initialization, and optimizer construction; 10,000 inputs uniform on [-1, 1]^2, the first

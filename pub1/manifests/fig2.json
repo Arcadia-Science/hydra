@@ -1,6 +1,6 @@
 {
   "figure": "fig2",
-  "git_commit": "fc87ca77a2186a3d07f0f9ffc539a9ee8422c83a",
+  "git_commit": "30f2660fe9c824c0f72f3df020b24382e4a6aef8",
   "environment": {
     "torch": "2.12.0",
     "numpy": "2.4.4",
@@ -17,7 +17,7 @@
       "checkpoint": "func_a_seed0_16x16.pt"
     },
     "inputs": "uniform_inputs(): 10,000, torch seed 0",
-    "heldout": "heldout_inputs(): 500, torch seed 42",
+    "heldout": "2,000, np.random.default_rng(2026).uniform(-1, 1)",
     "dtype": "float64",
     "dead_threshold": 1e-06,
     "panel_g_subset": "first 500 of uniform_inputs(), stable-sorted by quadrant code 2*[a>0]+[b>0]",
@@ -31,7 +31,7 @@
   "files": [
     {
       "name": "fig2_meta.json",
-      "sha256": "ae1fc506b92b765eaa1ee07ec01d1c5b7a89daad7c47e4baec896e59822df405",
+      "sha256": "32094e11e165abe149c7388e63ad71111d1026eddbef9e563aff300da24966e9",
       "keys": [
         "learned_function",
         "network",
@@ -51,13 +51,13 @@
     },
     {
       "name": "fig2f_learned_function.csv",
-      "sha256": "bd724615cdff01c2e15f71a5799112c53c790ca547b21fb8293a6938ebeb54a0",
+      "sha256": "a3793c9d34c46f6729580e768abd1321db0c763f3beafad0c4d9d47c55a3eb62",
       "rows": 90
     },
     {
       "name": "fig2f_output_vs_target.csv",
-      "sha256": "1a82b35e4e4ea50b894bf3a310fb83464ddbf35736dbd19bca9fb38eb6a75b88",
-      "rows": 500
+      "sha256": "7dd9324075479c548f905264256788f83755bcd9f1f69a7d61d26a4814c419a6",
+      "rows": 2000
     },
     {
       "name": "fig2g_sij_matrix.npz",

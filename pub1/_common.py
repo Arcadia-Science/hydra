@@ -7,7 +7,7 @@ Each producer writes to <outputs>/pub1/<figure>/ (hydra_jacobian.config.outputs_
     (committed; $HYDRA_MANIFESTS overrides the directory).
   - claims.json: every number the pub text or captions state from that figure, as {name, value, pub_text_location}.
     tests/test_pub_claims.py checks each against tests/pub_claims_expected.json.
-Mockups (Figs 6, 7, 8, 10-12; plot.py only) go to <outputs>/pub1/<figure>/mockups/ and are not in the manifest.
+Mockups (the plot steps: fig*_plot.py and plot.py) go to <outputs>/pub1/<figure>/mockups/ and are not in the manifest.
 """
 
 from __future__ import annotations
@@ -137,7 +137,16 @@ def claim(name: str, value: Any, location: str) -> dict[str, Any]:
     return {"name": name, "value": value, "pub_text_location": location}
 
 
-# ---------------------------------------------------------------- mockups (plot.py only)
+def network_floors() -> dict[str, Any]:
+    """The Part 2 per-network floors and comparisons, from pub1/part2_boolean/network_floors.py's last run:
+    {"floors": {network key: floor}, "comparisons": {comparison id: {..., "floor": larger of the two floors}}}."""
+    path = outputs_dir() / "pub1" / "network_floors" / "network_floors.json"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found: run python -m pub1.part2_boolean.network_floors first")
+    return json.loads(path.read_text())
+
+
+# ---------------------------------------------------------------- mockups (plot steps only)
 
 
 def plot_style() -> str:

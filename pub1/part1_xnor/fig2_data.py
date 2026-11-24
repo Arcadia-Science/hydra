@@ -6,18 +6,23 @@ Canonical source(s) in the original research code:
     quadrant code 2·[a > 0] + [b > 0]); replaced by a float64 500-input subset of the shared inputs (decision
     2026-11-03)
   - scripts/diagnose_jacobian_reconstruction.py, scripts/diagnose_silu_func_a.py:211-214,518-519  — output vs a·b
-    and Jacobian cosine on 500 held-out inputs (hydra_jacobian.mlp.learned_function_metrics)
+    and Jacobian cosine (hydra_jacobian.mlp.learned_function_metrics); the originals used 500 held-out inputs
+    (torch seed 42, hydra_jacobian.mlp.heldout_inputs)
+  - scripts/function_a/plot_fig2c_mlp_vs_analytical_n2000.py  — the held-out inputs used here (2,000,
+    np.random.default_rng(2026).uniform(-1, 1)) and R² for ReLU W = 16 seed 0 (reviewer revision A6)
   - Jacobian field and S_ij by quadrant relation: NEW producers (no original)
 
 Reads: $HYDRA_MODELS via pub1.part1_xnor.train (ReLU W = 16 seed 0; all networks for the learned-function table);
-  hydra_jacobian.jacobian.uniform_inputs() (10,000, torch seed 0); hydra_jacobian.mlp.heldout_inputs() (500, torch seed 42).
+  hydra_jacobian.jacobian.uniform_inputs() (10,000, torch seed 0); held-out inputs
+  np.random.default_rng(2026).uniform(-1, 1, (2000, 2)).
 Writes: fig2d_jacobian_field.csv, fig2f_output_vs_target.csv, fig2f_learned_function.csv, fig2g_sij_matrix.npz,
   fig2_sij_by_quadrant.csv, fig2_meta.json, manifest.json, claims.json
 
 Subset rule (panel g): the first 500 of the 10,000 shared inputs (an i.i.d. uniform draw), stable-sorted by the
 original's quadrant code 2·[a > 0] + [b > 0] (order (−,−), (−,+), (+,−), (+,+)), original order within a quadrant.
 
-Status: PORTED.
+Status: PORTED. Revised: the learned-function check uses the 2,000 held-out inputs of the Fig 2c original instead of
+the 500 (torch seed 42) of diagnose_silu_func_a.py (reviewer revision A6).
 """
 
 from __future__ import annotations
@@ -36,10 +41,12 @@ from pub1.part1_xnor.train import load, model_path
 FIGURE = "fig2"
 WIDTH, SEED, ACT = 16, 0, "relu"
 DEAD = 1e-6
+N_HELDOUT, HELDOUT_SEED = 2000, 2026
 N_SUBSET, GRID_N = 500, 30
 NEAR_ZERO = 0.05
-W_STAR = {"relu": 8, "silu": 4}  # port notes (not distributed)
+W_STAR = {"relu": 8, "silu": 4}  # the Fig 4e w* (tests/test_cited_checks.py)
 QUAD_NAMES = ["(-,-)", "(-,+)", "(+,-)", "(+,+)"]
+HELDOUT = f"{N_HELDOUT:,}, np.random.default_rng({HELDOUT_SEED}).uniform(-1, 1)"
 
 
 def quadrant_code(X: np.ndarray) -> np.ndarray:
@@ -74,7 +81,7 @@ def main() -> None:
     rows_d = [[grid[k, 0], grid[k, 1], grid[k, 1], grid[k, 0], j_grid[k, 0], j_grid[k, 1]] for k in range(len(grid))]
 
     # f: output vs a·b, Jacobian vs [b, a] on the held-out inputs
-    xh = mlp.heldout_inputs()
+    xh = np.random.default_rng(HELDOUT_SEED).uniform(-1.0, 1.0, (N_HELDOUT, 2))
     m64 = copy.deepcopy(net).double().eval()
     with torch.no_grad():
         f_h = m64(torch.as_tensor(xh)).reshape(-1).numpy()
@@ -100,7 +107,7 @@ def main() -> None:
                      "output_mse_median": float(np.median(v[:, 0])), "r2_min": v[:, 1].min(), "r2_max": v[:, 1].max(),
                      "r2_median": float(np.median(v[:, 1])), "jacobian_cosine_min": v[:, 2].min(),
                      "jacobian_cosine_max": v[:, 2].max(), "jacobian_cosine_median": float(np.median(v[:, 2]))}
-    meta["learned_function"] = {"heldout": "hydra_jacobian.mlp.heldout_inputs(): 500, torch seed 42", "var_ab": var_ab, **summ}
+    meta["learned_function"] = {"heldout": HELDOUT, "var_ab": var_ab, **summ}
 
     # g: S_ij on the 500-input subset, quadrant-sorted; S_ij by quadrant relation on all 10,000
     X = uniform_inputs()
@@ -142,13 +149,13 @@ def main() -> None:
                                                         "fraction"], rows_q),
              write_json(d / "fig2_meta.json", meta)]
     write_manifest(FIGURE, files, {"network": meta["network"], "inputs": "uniform_inputs(): 10,000, torch seed 0",
-                                   "heldout": "heldout_inputs(): 500, torch seed 42", "dtype": "float64",
+                                   "heldout": HELDOUT, "dtype": "float64",
                                    "dead_threshold": DEAD, "panel_g_subset": meta["panel_g"]["subset"],
                                    "grid": f"{GRID_N} x {GRID_N} cell centres on [-1, 1]^2", "w_star": W_STAR,
                                    "models": "$HYDRA_MODELS"})
     rn, ra = by_rel, summ
     loc_g = "Text line 92 (Figure 2g)"
-    loc_lf = "Part 1 text line 80 and Methods 'Training' [FILL] (proposed pub text revision, notes not distributed)"
+    loc_lf = "Part 1 text line 80 and Methods 'Training' [FILL] (proposed pub text revision)"
     write_claims(FIGURE, [
         claim("g_same_quadrant_median_sij", rn["network_same"]["median"], loc_g + ": 'same quadrant tend to have Sij near 1'"),
         claim("g_opposite_quadrant_median_sij", rn["network_opposite"]["median"],
@@ -156,10 +163,12 @@ def main() -> None:
         claim("g_same_quadrant_near_zero_exceeds_analytical",
               rn["network_same"]["frac_abs_lt_0.05"] > rn["analytical_same"]["frac_abs_lt_0.05"],
               "Text lines 92-94: 'many pairs … Sij near 0, even … same quadrant'; 'the trained network exaggerates this'"),
+        claim("c_relu_w16_seed0_r2", lf[(ACT, WIDTH, SEED)][1],
+              "Fig 2c: 'R² = 0.958' (2,000 held-out inputs; reviewer revision A6)"),
         claim("relu_output_mse_median", ra["relu"]["output_mse_median"], loc_lf + ": 'output MSE ≈ 0.005'"),
         claim("relu_r2_median", ra["relu"]["r2_median"], loc_lf + ": 'R² ≈ 0.96'"),
         claim("relu_jacobian_cosine_median", ra["relu"]["jacobian_cosine_median"], loc_lf + ": 'mean cosine of ≈ 0.89'"),
-        claim("silu_output_mse_max", ra["silu"]["output_mse_max"], loc_lf + ": 'MSE < 1e-5'"),
+        claim("silu_output_mse_max", ra["silu"]["output_mse_max"], loc_lf + ": 'MSE about 1e-5'"),
         claim("silu_jacobian_cosine_min", ra["silu"]["jacobian_cosine_min"], loc_lf + ": 'cosine ≥ 0.9999'"),
     ])
     print({k: v for k, v in meta.items() if k != "sij_by_quadrant_relation"})

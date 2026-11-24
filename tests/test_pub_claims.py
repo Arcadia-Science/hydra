@@ -33,6 +33,9 @@ def _matches(value, pub_value, match: str) -> bool:
         return float(value) >= float(pub_value)
     if kind == "le":
         return float(value) <= float(pub_value)
+    if kind == "range":
+        lo, hi = (float(v) for v in arg.split(","))
+        return lo <= float(value) <= hi
     raise ValueError(f"unknown match {match!r}")
 
 

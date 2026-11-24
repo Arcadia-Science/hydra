@@ -1,6 +1,6 @@
 {
   "figure": "fig6",
-  "git_commit": "fc87ca77a2186a3d07f0f9ffc539a9ee8422c83a",
+  "git_commit": "30f2660fe9c824c0f72f3df020b24382e4a6aef8",
   "environment": {
     "torch": "2.12.0",
     "numpy": "2.4.4",
@@ -21,25 +21,20 @@
     "ablate_node": 9,
     "ablate_value": 0.5,
     "grid_tolerance": 1e-06,
-    "floor": {
-      "network": "phase2_AND_mean_N2",
-      "n_draws": 20,
-      "seed": 42,
-      "quantile": 0.95
-    },
+    "floor": "per network (network_floors.json); dW compared against the larger of the two",
     "boolnet_data_root": "$HYDRA_BOOLNET_DATA"
   },
   "files": [
     {
       "name": "fig6_meta.json",
-      "sha256": "907aca1104a89a9fed1fa7a2d1848317972ac31de09a5a234d29a91fbc6d609d",
+      "sha256": "9454ea10109fd9187d3110c1c9a1f1ab02b538c15029afe2505ed120fe2711de",
       "keys": [
         "ablation",
         "conditions",
         "dW",
-        "dW_over_floor",
-        "grid_tolerance",
-        "sampling_floor_p95"
+        "floor",
+        "floor_rule",
+        "grid_tolerance"
       ]
     },
     {

@@ -50,7 +50,8 @@ def main() -> None:
     bars(c, df, ["N2_duplicate_intact", "N2_duplicate_B_ablated"], ["", "//"],
          f"N2_duplicate: dW = {meta['dW']['N2_duplicate_intact_to_ablated']:g}")
     bars(dd, df, ["N2_duplicate_intact", "N2_distinct_intact", "N2_distinct_B_ablated"], ["", "", "//"],
-         f"dW (N2_distinct intact → ablated) = {meta['dW_over_floor']['N2_distinct']:.0f}× floor")
+         f"N2_distinct intact → ablated: dW = {meta['dW']['N2_distinct_intact_to_ablated']:.3f} "
+         f"(floor {meta['floor']['N2_distinct']['floor']:.4f})")
     for ax, letter in zip((b, c, dd), "bcd"):
         panel_label(ax, letter)
     fig.suptitle(f"Fig 6 mockup ({style}; panel a is a schematic)", fontsize=9)

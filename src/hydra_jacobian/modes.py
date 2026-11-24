@@ -11,7 +11,7 @@ Status: PORTED (from src/hydra_jac/mode_counting.py silverman_bandwidth, _grid_a
 _vmf_log_norm_const, _vmf_kde_density, _persistent_peaks, kde_mode_centers_and_masses, and
 src/hydra_jac/sensor_vis.py compute_mode_centers, assign_inputs_to_functional_polytopes).
 
-Methods (all parameters checked against the code; port notes, not distributed): a von Mises kernel at each live
+Methods (all parameters checked against the code; tests/test_cited_checks.py; behavior in tests/test_modes.py): a von Mises kernel at each live
 input's unit Jacobian direction, uniform weights; concentration kappa = 1/h^2 with the D-dimensional Silverman
 bandwidth h = sigma * [4 / ((D + 2) n_eff)]^(1/(D+4)), h >= 1e-3, sigma = root-mean per-coordinate standard
 deviation of the unit vectors, n_eff = N; density on a 720-point equispaced circle grid; peaks by

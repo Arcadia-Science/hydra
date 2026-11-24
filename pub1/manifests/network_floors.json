@@ -1,0 +1,102 @@
+{
+  "figure": "network_floors",
+  "git_commit": "30f2660fe9c824c0f72f3df020b24382e4a6aef8",
+  "environment": {
+    "torch": "2.12.0",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "python": "3.13.13",
+    "os": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "cpu": "Apple M2"
+  },
+  "config": {
+    "n_draws": 20,
+    "n_inputs": 2000,
+    "seed": 42,
+    "quantile": 0.95,
+    "substrate": "pwl",
+    "dtype": "float64",
+    "dead_threshold": 1e-10,
+    "ablate_node": 9,
+    "ablate_value": 0.5,
+    "rule": "dW above floor if dW > max(floor_1, floor_2)",
+    "boolnet_data_root": "$HYDRA_BOOLNET_DATA"
+  },
+  "files": [
+    {
+      "name": "comparisons.csv",
+      "sha256": "06893091000f3016a89bb5d4beaf18497a24fccaba21d5341c51fda0222d158d",
+      "rows": 11
+    },
+    {
+      "name": "floor_pair_dws.npz",
+      "sha256": "bb6b33adad91c078115e3faca59499c65e464ca36971d750dc1c1b659c9c3c90",
+      "arrays": {
+        "phase2_AND_mean_N2": [
+          190
+        ],
+        "phase2_AND_mean_N2__B_ablated": [
+          190
+        ],
+        "phase2_AND_or_N2": [
+          190
+        ],
+        "phase2_XOR_mean_N2": [
+          190
+        ],
+        "phase3_AND_mean_N2rewired": [
+          190
+        ],
+        "phase3_AND_mean_N2rewired2": [
+          190
+        ],
+        "phase3_AND_mean_N2rewired2__B_ablated": [
+          190
+        ],
+        "phase3_AND_or_N2rewired2": [
+          190
+        ],
+        "phase3_OR_mean_N2": [
+          190
+        ],
+        "phase3_OR_mean_N2rewired": [
+          190
+        ],
+        "phase3_OR_mean_N2rewired2": [
+          190
+        ],
+        "phase3_OR_or_N2": [
+          190
+        ],
+        "phase3_OR_or_N2rewired2": [
+          190
+        ],
+        "phase3_XOR_mean_N2rewired": [
+          190
+        ],
+        "xor3_A": [
+          190
+        ],
+        "xor3_B": [
+          190
+        ],
+        "xor3_C": [
+          190
+        ]
+      }
+    },
+    {
+      "name": "network_floors.csv",
+      "sha256": "c76f7c5ef2321eb9f68bd370875111251a817b53ffbe80397e74978e7439c49f",
+      "rows": 17
+    },
+    {
+      "name": "network_floors.json",
+      "sha256": "ba8dec3f7934ce36ac571847f12750f2f6ae6f52edba7a37d9c72c075a01375f",
+      "keys": [
+        "comparisons",
+        "floors"
+      ]
+    }
+  ]
+}

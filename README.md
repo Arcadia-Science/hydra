@@ -46,7 +46,7 @@ make all-data    # every producer (Parts 1–3), from the checkpoints in models/
 make pub-check   # make all-data, then check every number the pub states (tests/pub_claims_expected.json)
 ```
 
-`make pub-check` takes about 15 min on an Apple M2 and checks 170 claims.
+`make pub-check` takes about 17 min on an Apple M2 and checks 171 claims (175 after `make part3-floors`).
 
 Part 2 (Figures 5–8, Table 1) can be verified in a few minutes with:
 
@@ -54,13 +54,13 @@ Part 2 (Figures 5–8, Table 1) can be verified in a few minutes with:
 make part2-data && pytest tests/test_pub_claims.py tests/test_pub1_parity.py
 ```
 
-The claims and parity checks for figures that haven't been generated yet are skipped. `make part1-data`, `make part2-data`, and `make part3-data` run one part at a time. The data behind each figure (CSV, NPZ, and JSON files) is the reproducibility target. The figures in the pub were drawn from these data, and `plot.py` mockups exist only for Figures 6, 7, 8, and 10–12. See [`pub1/README.md`](pub1/README.md) for details.
+The claims and parity checks for figures that haven't been generated yet are skipped. `make part1-data`, `make part2-data`, and `make part3-data` run one part at a time. `make part3-floors` computes the floor of every ablated Part 3 network (about 15 min); it is not part of `make all-data` or `make pub-check`, and its claims are skipped until it has run. The data behind each figure (CSV, NPZ, and JSON files) is the reproducibility target. The figures in the pub were drawn from these data, and every figure with data has a mockup drawn from them (`outputs/pub1/<figure>/mockups/`, SVG and PNG; panel letters as in the data files). See [`pub1/README.md`](pub1/README.md) for details.
 
 `make lint` and `make typecheck` run ruff and mypy.
 
 ### Retraining
 
-`pub1/part1_xnor/train.py` retrains the networks; nothing in `make` uses it. In the environment above, retraining reproduces the released checkpoints bit for bit (same stopping epoch and identical weights for ReLU and SiLU width 16, seed 0); this was checked both with Python from the conda `defaults` channel and with the conda-forge Python that `envs/dev.yml` installs. Float32 training depends on the torch version, the BLAS backend, and the CPU, so on other platforms retrained networks will differ slightly. To reproduce the pub's numbers, use the released checkpoints. The test that retrains a network and checks its exact stopping epoch runs only on the reference platform (macOS arm64 with the versions above).
+`pub1/part1_xnor/train.py` retrains the networks; nothing in `make` uses it. Retraining reproduces the released checkpoints bit for bit only on the reference platform: macOS arm64 with the package versions in `envs/dev.yml` (same stopping epoch and identical weights for ReLU and SiLU width 16, seed 0; checked both with Python from the conda `defaults` channel and with the conda-forge Python that `envs/dev.yml` installs). Float32 training depends on the torch version, the BLAS backend, and the CPU, so on other platforms training follows a different trajectory and yields different networks. For example, on Linux x86_64 with the same package versions, ReLU W = 16, seed 0 stops at epoch 451 instead of 622. The checkpoints shipped in `models/` are therefore the reference for every number in the pub. The test that retrains a network and checks its exact stopping epoch runs only on the reference platform.
 
 ## Notation
 

@@ -19,12 +19,14 @@ PRODUCERS = {
     "fig2": "pub1/part1_xnor/fig2_data.py", "fig3": "pub1/part1_xnor/fig3_data.py", "fig4": "pub1/part1_xnor/fig4_data.py",
     "fig5": "pub1/part2_boolean/fig5_data.py", "fig6": "pub1/part2_boolean/fig6_data/export.py",
     "fig7": "pub1/part2_boolean/fig7_data/export.py", "fig8": "pub1/part2_boolean/fig8_data/export.py",
-    "table1": "pub1/part2_boolean/table1_data.py", "fig9": "pub1/part3_ablation/fig9_data.py",
+    "table1": "pub1/part2_boolean/table1_data.py", "network_floors": "pub1/part2_boolean/network_floors.py",
+    "fig9": "pub1/part3_ablation/fig9_data.py", "ablation_floors": "pub1/part3_ablation/ablation_floors.py",
     "fig10_11_12": "pub1/part3_ablation/fig10_11_12_data/export.py",
     "fig6_duplicate_ablation": "pub1/part2_boolean/fig6_data/export_duplicate_ablation.py",
     "fig10_11_12_orthogonal": "pub1/part3_ablation/fig10_11_12_data/export_orthogonal_overturn.py",
 }
-ORDER = ["fig2", "fig3", "fig4", "fig5", "fig6", "fig6_duplicate_ablation", "table1", "fig7", "fig8", "fig9", "fig10_11_12", "fig10_11_12_orthogonal"]
+ORDER = ["fig2", "fig3", "fig4", "fig5", "fig6", "fig6_duplicate_ablation", "table1", "network_floors", "fig7", "fig8",
+         "fig9", "fig10_11_12", "fig10_11_12_orthogonal", "ablation_floors"]
 
 # Uncovered pub statements (with their classification) and the thresholds chosen for qualitative claims live in a
 # data file, so the generated sections are edited there, not here.
@@ -43,7 +45,7 @@ def _cell(v: object) -> str:
 
 
 def _threshold(exp: dict) -> tuple[str, list[float]]:
-    """Display form of a ge/le/abs expectation and its cutoff(s)."""
+    """Display form of a ge/le/abs/range expectation and its cutoff(s)."""
     kind, _, arg = exp["match"].partition(":")
     v = float(exp["pub_value"])
     if kind == "ge":
@@ -53,7 +55,10 @@ def _threshold(exp: dict) -> tuple[str, list[float]]:
     if kind == "abs":
         t = float(arg)
         return f"{v:.10g} ± {t:.10g}", [v - t, v + t]
-    raise ValueError(f"threshold rows need a ge/le/abs match, got {exp['match']!r}")
+    if kind == "range":
+        lo, hi = (float(x) for x in arg.split(","))
+        return f"{lo:.10g} to {hi:.10g}", [lo, hi]
+    raise ValueError(f"threshold rows need a ge/le/abs/range match, got {exp['match']!r}")
 
 
 def review_sections(expected: dict, produced: dict) -> list[str]:
@@ -95,10 +100,10 @@ def review_sections(expected: dict, produced: dict) -> list[str]:
             close = "close call" if any(abs(o - k) <= frac * abs(k) for k in cutoffs) else ""
         lines.append(f"| `{key}` | {_cell(t['phrase'])} | {loc} | {shown} | {obs} | {close} | {_cell(t['rationale'])} |")
     excluded = {e["key"]: e["reason"] for e in review.get("threshold_excluded", [])}
-    missing = [k for k, e in expected.items() if e["match"].partition(":")[0] in ("ge", "le", "abs")
+    missing = [k for k, e in expected.items() if e["match"].partition(":")[0] in ("ge", "le", "abs", "range")
                and k not in listed and k not in excluded]
     if missing:
-        raise KeyError(f"ge/le/abs expectations neither listed nor excluded in {REVIEW.name}: {missing}")
+        raise KeyError(f"ge/le/abs/range expectations neither listed nor excluded in {REVIEW.name}: {missing}")
     if excluded:
         lines += ["", "Not listed (stated numbers, not chosen thresholds): "
                   + "; ".join(f"`{k}` ({r})" for k, r in excluded.items()) + "."]

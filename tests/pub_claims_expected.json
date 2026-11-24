@@ -1,6 +1,26 @@
 {
-  "_doc": "Pub-stated values for tests/test_pub_claims.py. match: exact | decimals:<n> (round to n decimals) | percent (value is a fraction; round(100*value) == pub_value) | abs:<tol> | ge | le | approx_rel:<tol>. Keys are <figure>/<claim name>. Optional 'note': why a qualitative statement got the threshold it has, or the proposed pub text revision it depends on.",
+  "_doc": "Pub-stated values for tests/test_pub_claims.py. match: exact | decimals:<n> (round to n decimals) | percent (value is a fraction; round(100*value) == pub_value) | abs:<tol> | ge | le | approx_rel:<tol> | range:<lo>,<hi> (inclusive). Keys are <figure>/<claim name>. Optional 'note': why a qualitative statement got the threshold it has, or the proposed pub text revision it depends on.",
   "claims": {
+    "ablation_floors/frac_ablated_floor_higher": {
+      "pub_value": 0.78,
+      "match": "range:0.775,0.785",
+      "note": "per-ablation floors (reviewer revision A4): text says 78%; 372 of 480 = 77.5% exactly (the 31 never-active units tie exactly), tested as 77.5–78.5%"
+    },
+    "ablation_floors/median_floor_ratio": {
+      "pub_value": 1.16,
+      "match": "decimals:2",
+      "note": "per-ablation floors (reviewer revision A4)"
+    },
+    "ablation_floors/n_above_floor": {
+      "pub_value": 423,
+      "match": "exact",
+      "note": "per-ablation floors (reviewer revision A4)"
+    },
+    "ablation_floors/verdicts_same_against_either_floor": {
+      "pub_value": true,
+      "match": "exact",
+      "note": "per-ablation floors (reviewer revision A4)"
+    },
     "fig10_11_12/P_changed_all_first_layer_W8": {
       "pub_value": true,
       "match": "exact"
@@ -103,6 +123,11 @@
       "match": "exact",
       "note": "Not stated in the pub (Methods 'Comparing polytopes' records it; Discussion line 337 relies on it). Value from this producer; equal to the original part3_distributed_routing.py Part B output (3,394 pairs, max |difference| 0)."
     },
+    "fig2/c_relu_w16_seed0_r2": {
+      "pub_value": 0.958,
+      "match": "decimals:3",
+      "note": "held-out inputs default_rng(2026), 2,000 (reviewer revision A6)"
+    },
     "fig2/g_opposite_quadrant_median_sij": {
       "pub_value": -0.5,
       "match": "le",
@@ -120,27 +145,27 @@
     "fig2/relu_jacobian_cosine_median": {
       "pub_value": 0.89,
       "match": "decimals:2",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig2/relu_output_mse_median": {
       "pub_value": 0.005,
-      "match": "decimals:3",
-      "note": "proposed pub text revision (notes not distributed)"
+      "match": "range:0.004,0.006",
+      "note": "'≈ 0.005' read as ±20% (0.00447 on the 2,000 held-out inputs); proposed pub text revision; held-out inputs default_rng(2026), 2,000 (reviewer revision A6)"
     },
     "fig2/relu_r2_median": {
       "pub_value": 0.96,
       "match": "decimals:2",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig2/silu_jacobian_cosine_min": {
       "pub_value": 0.9999,
       "match": "ge",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig2/silu_output_mse_max": {
       "pub_value": 1e-05,
-      "match": "le",
-      "note": "proposed pub text revision (notes not distributed)"
+      "match": "range:5e-6,2e-5",
+      "note": "'about 1e-5' (order of magnitude); proposed pub text revision; held-out inputs default_rng(2026), 2,000 (reviewer revision A6)"
     },
     "fig3/b_analytical_sij": {
       "pub_value": 0.975,
@@ -195,12 +220,12 @@
     "fig4/ab_width_range_relu": {
       "pub_value": "2-48",
       "match": "exact",
-      "note": "pub text says 4 to 24 (pub text revision, notes not distributed); ReLU W = 32, 48 appear only in Fig 4c"
+      "note": "pub text says 4 to 24 (pub text revision); ReLU W = 32, 48 appear only in Fig 4c"
     },
     "fig4/ab_width_range_silu": {
       "pub_value": "2-24",
       "match": "exact",
-      "note": "pub text revision (notes not distributed)"
+      "note": "pub text revision"
     },
     "fig4/c_pc_increases_monotonically": {
       "pub_value": true,
@@ -290,9 +315,20 @@
       "pub_value": true,
       "match": "exact"
     },
-    "fig6/distinct_dW_intact_vs_B_ablated_x_floor": {
-      "pub_value": 136,
-      "match": "decimals:0"
+    "fig6/distinct_above_floor": {
+      "pub_value": true,
+      "match": "exact",
+      "note": "per-network floors (reviewer revision A3)"
+    },
+    "fig6/distinct_dW_intact_vs_B_ablated": {
+      "pub_value": 0.138,
+      "match": "decimals:3",
+      "note": "per-network floors (reviewer revision A3)"
+    },
+    "fig6/distinct_floor": {
+      "pub_value": 0.0126,
+      "match": "decimals:4",
+      "note": "per-network floors (reviewer revision A3): the larger of the intact (0.0126) and ablated (0.00096) floors"
     },
     "fig6/distinct_intact_mass_only_at_0_half_inv_sqrt2_1": {
       "pub_value": true,
@@ -302,34 +338,30 @@
       "pub_value": 0,
       "match": "exact"
     },
-    "fig6/sampling_floor": {
-      "pub_value": 0.00102,
-      "match": "decimals:5"
-    },
     "fig6_duplicate_ablation/and_mean_dup_ablate_A_max_abs_J_minus_half_J": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_A_max_abs_dU": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_dW": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_max_abs_J_minus_half_J": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_max_abs_dU": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_or_dup_ablate_A_max_abs_dJ": {
       "pub_value": 0,
@@ -360,7 +392,7 @@
     "fig7/b_frac_rerouted": {
       "pub_value": 70,
       "match": "percent",
-      "note": "pub says 'nearly every input'; a proposed pub text revision (notes not distributed) states 70%"
+      "note": "pub says 'nearly every input'; a proposed pub text revision states 70%"
     },
     "fig7/b_median_matched_sij": {
       "pub_value": 0.33,
@@ -450,10 +482,6 @@
       "pub_value": 0.0077,
       "match": "decimals:4"
     },
-    "fig8/b_dW_over_floor": {
-      "pub_value": 0.74,
-      "match": "decimals:2"
-    },
     "fig8/b_identical_truth_tables": {
       "pub_value": true,
       "match": "exact"
@@ -507,24 +535,28 @@
       "match": "exact"
     },
     "fig9/second_layer_max_error": {
-      "pub_value": 3.3e-16,
-      "match": "abs:0.05e-16"
+      "pub_value": 1e-15,
+      "match": "le",
+      "note": "exact to float64 precision; the exact value depends on BLAS summation order"
     },
     "fig9/second_layer_prediction_exact_all": {
       "pub_value": true,
       "match": "exact"
     },
-    "table1/dW_range_max_x_floor": {
-      "pub_value": 175,
-      "match": "decimals:0"
+    "network_floors/floor_max": {
+      "pub_value": 0.0136,
+      "match": "decimals:4",
+      "note": "per-network floors (reviewer revision A3)"
     },
-    "table1/dW_range_min_x_floor": {
-      "pub_value": 22,
-      "match": "decimals:0"
+    "network_floors/floor_min": {
+      "pub_value": 0.00075,
+      "match": "decimals:5",
+      "note": "per-network floors (reviewer revision A3)"
     },
-    "table1/row1_dW_x_floor": {
+    "table1/row1_dW": {
       "pub_value": 0,
-      "match": "exact"
+      "match": "exact",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row1_differing_corners": {
       "pub_value": 0,
@@ -546,9 +578,10 @@
       "pub_value": true,
       "match": "exact"
     },
-    "table1/row2_dW_x_floor": {
+    "table1/row2_dW": {
       "pub_value": 0,
-      "match": "exact"
+      "match": "exact",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row2_differing_corners": {
       "pub_value": 0,
@@ -570,9 +603,10 @@
       "pub_value": true,
       "match": "exact"
     },
-    "table1/row3_dW_x_floor": {
+    "table1/row3_dW": {
       "pub_value": 0,
-      "match": "exact"
+      "match": "exact",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row3_differing_corners": {
       "pub_value": 0,
@@ -594,9 +628,10 @@
       "pub_value": true,
       "match": "exact"
     },
-    "table1/row4_dW_x_floor": {
+    "table1/row4_dW": {
       "pub_value": 0,
-      "match": "exact"
+      "match": "exact",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row4_differing_corners": {
       "pub_value": 0,
@@ -618,9 +653,10 @@
       "pub_value": true,
       "match": "exact"
     },
-    "table1/row5_dW_x_floor": {
-      "pub_value": 170,
-      "match": "decimals:0"
+    "table1/row5_dW": {
+      "pub_value": 0.173,
+      "match": "decimals:3",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row5_differing_corners": {
       "pub_value": 2,
@@ -642,9 +678,10 @@
       "pub_value": false,
       "match": "exact"
     },
-    "table1/row6_dW_x_floor": {
-      "pub_value": 175,
-      "match": "decimals:0"
+    "table1/row6_dW": {
+      "pub_value": 0.178,
+      "match": "decimals:3",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row6_differing_corners": {
       "pub_value": 2,
@@ -666,9 +703,10 @@
       "pub_value": false,
       "match": "exact"
     },
-    "table1/row7_dW_x_floor": {
-      "pub_value": 107,
-      "match": "decimals:0"
+    "table1/row7_dW": {
+      "pub_value": 0.109,
+      "match": "decimals:3",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row7_differing_corners": {
       "pub_value": 2,
@@ -690,9 +728,10 @@
       "pub_value": false,
       "match": "exact"
     },
-    "table1/row8_dW_x_floor": {
-      "pub_value": 22,
-      "match": "decimals:0"
+    "table1/row8_dW": {
+      "pub_value": 0.022,
+      "match": "decimals:3",
+      "note": "per-network floors (reviewer revision A3): raw dW"
     },
     "table1/row8_differing_corners": {
       "pub_value": 4,

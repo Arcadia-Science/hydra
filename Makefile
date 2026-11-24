@@ -1,4 +1,4 @@
-.PHONY: test lint typecheck clean part1-data part2-data part3-data all-data pub-check
+.PHONY: test lint typecheck clean part1-data part2-data part3-data part3-floors all-data pub-check
 
 test:
 	pytest
@@ -19,9 +19,14 @@ part1-data:
 	$(PY) -m pub1.part1_xnor.fig2_data
 	$(PY) -m pub1.part1_xnor.fig3_data
 	$(PY) -m pub1.part1_xnor.fig4_data
+	$(PY) -m pub1.part1_xnor.fig2_plot
+	$(PY) -m pub1.part1_xnor.fig3_plot
+	$(PY) -m pub1.part1_xnor.fig4_plot
 
 part2-data:
 	$(PY) -m pub1.part2_boolean.fig5_data
+	$(PY) -m pub1.part2_boolean.fig5_plot
+	$(PY) -m pub1.part2_boolean.network_floors
 	$(PY) -m pub1.part2_boolean.fig6_data.export
 	$(PY) -m pub1.part2_boolean.fig6_data.export_duplicate_ablation
 	$(PY) -m pub1.part2_boolean.fig6_data.plot
@@ -33,9 +38,14 @@ part2-data:
 
 part3-data:
 	$(PY) -m pub1.part3_ablation.fig9_data
+	$(PY) -m pub1.part3_ablation.fig9_plot
 	$(PY) -m pub1.part3_ablation.fig10_11_12_data.export
 	$(PY) -m pub1.part3_ablation.fig10_11_12_data.export_orthogonal_overturn
 	$(PY) -m pub1.part3_ablation.fig10_11_12_data.plot
+
+# not in all-data or pub-check (about 15 min); tests/test_pub_claims.py skips its claims until it has run
+part3-floors:
+	$(PY) -m pub1.part3_ablation.ablation_floors
 
 all-data: part1-data part2-data part3-data
 

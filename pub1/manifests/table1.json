@@ -1,6 +1,6 @@
 {
   "figure": "table1",
-  "git_commit": "fc87ca77a2186a3d07f0f9ffc539a9ee8422c83a",
+  "git_commit": "30f2660fe9c824c0f72f3df020b24382e4a6aef8",
   "environment": {
     "torch": "2.12.0",
     "numpy": "2.4.4",
@@ -16,26 +16,20 @@
     "dtype": "float64",
     "dead_threshold": 1e-10,
     "output_difference_tolerance": 1e-10,
-    "floor": {
-      "network": "phase2_AND_mean_N2",
-      "n_draws": 20,
-      "seed": 42,
-      "quantile": 0.95
-    },
+    "floor": "per network (network_floors.json); dW compared against the larger of the two",
     "boolnet_data_root": "$HYDRA_BOOLNET_DATA"
   },
   "files": [
     {
       "name": "table1.csv",
-      "sha256": "062b5897e76c027652f57ff9e7a58857de0feae2fc4e00eb8004dba58bd65c86",
+      "sha256": "a933d74acb17c3f82ce74db67b98a0f7c87f2b5bc8d82a065f72a6a9bb431824",
       "rows": 8
     },
     {
       "name": "table1_meta.json",
-      "sha256": "dbbafd9582d5e13b7d2624967402d29cb8a33292550136b7ccbb468f6987640c",
+      "sha256": "e12a0fe743037e12cee3a74a0a29fe631d6fb7498b033198980034484160a3b4",
       "keys": [
-        "floor",
-        "floor_network",
+        "floor_rule",
         "rows"
       ]
     }

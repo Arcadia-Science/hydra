@@ -10,7 +10,7 @@ Reads: boolnet_data_root; inputs default_rng(42).uniform(0, 1, (2000, 8)).
 Writes: fig5d_polytope_collapse.csv, fig5_meta.json, manifest.json, claims.json
 
 Status: PORTED. Polytopes are hydra_jacobian.polytopes.jacobian_classes (Chebyshev, eps 1e-12; the Methods definition); the
-original counted rounded unit directions, which gives the same classes (port notes, not distributed).
+original counted rounded unit directions, which gives the same classes (tests/test_cited_checks.py).
 """
 
 from __future__ import annotations
