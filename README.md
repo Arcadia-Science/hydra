@@ -46,7 +46,7 @@ make all-data    # every producer (Parts 1–3), from the checkpoints in models/
 make pub-check   # make all-data, then check every number the pub states (tests/pub_claims_expected.json)
 ```
 
-`make pub-check` takes about 15 min on an Apple M2 and checks 170 claims.
+`make pub-check` takes about 17 min on an Apple M2 and checks 171 claims (175 after `make part3-floors`).
 
 Part 2 (Figures 5–8, Table 1) can be verified in a few minutes with:
 
@@ -54,7 +54,7 @@ Part 2 (Figures 5–8, Table 1) can be verified in a few minutes with:
 make part2-data && pytest tests/test_pub_claims.py tests/test_pub1_parity.py
 ```
 
-The claims and parity checks for figures that haven't been generated yet are skipped. `make part1-data`, `make part2-data`, and `make part3-data` run one part at a time. The data behind each figure (CSV, NPZ, and JSON files) is the reproducibility target. The figures in the pub were drawn from these data, and every figure with data has a mockup drawn from them (`outputs/pub1/<figure>/mockups/`, SVG and PNG; panel letters as in the data files). See [`pub1/README.md`](pub1/README.md) for details.
+The claims and parity checks for figures that haven't been generated yet are skipped. `make part1-data`, `make part2-data`, and `make part3-data` run one part at a time. `make part3-floors` computes the floor of every ablated Part 3 network (about 15 min); it is not part of `make all-data` or `make pub-check`, and its claims are skipped until it has run. The data behind each figure (CSV, NPZ, and JSON files) is the reproducibility target. The figures in the pub were drawn from these data, and every figure with data has a mockup drawn from them (`outputs/pub1/<figure>/mockups/`, SVG and PNG; panel letters as in the data files). See [`pub1/README.md`](pub1/README.md) for details.
 
 `make lint` and `make typecheck` run ruff and mypy.
 

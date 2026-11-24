@@ -11,6 +11,9 @@ Writes: fig8a_local_duplication.csv, fig8b_sij_distributions.csv, fig8b_matched.
   claims.json
 
 Status: PORTED. Thresholds as the original export: zero / non-zero 1e-12, output difference 1e-9, snap 1e-6.
+Revised (reviewer revision A3): the pub no longer states dW as a multiple of the floor (0.74×); below detection is dW
+below the xor3_A floor, which is the larger of the two groupings' floors (network_floors.py, comparison
+fig8b_xor_groupings).
 """
 
 from __future__ import annotations
@@ -108,7 +111,6 @@ def main() -> None:
         claim("a_x3_row_B_always_wins", crosstab["x3"]["tie"] == crosstab["x3"]["A"] == 0, ca),
         claim("a_frac_pathways_identical", m8a["frac_ties"], "Text line 251: 'identical values at half of all inputs'"),
         claim("b_dW", m8b["dW"], cb + ": 'dW = 0.0077'"),
-        claim("b_dW_over_floor", m8b["dW_over_floor"], cb + ": '0.74× the sampling floor'"),
         claim("b_below_detection", m8b["dW_over_floor"] < 1, cb + ": 'below detection'"),
         claim("b_n_rerouted", m8b["n_rerouted"], cb + ": '1,345 of 2,000 inputs are routed differently'"),
         claim("b_matched_values_are_minus_third_third_one", used == {"-1/3", "1/3", "1"}, cb + ": '(Sij = −1/3, 1/3, 1)'"),

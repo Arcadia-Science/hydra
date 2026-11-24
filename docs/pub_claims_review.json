@@ -30,7 +30,7 @@
       "location": "Text line 227 (after Table 1)",
       "statement": "'The pair with the largest output difference – the XOR networks, where rewiring reroutes nearly every input — had the smallest nonzero dW (22× floor)'",
       "classification": "COVERED ELSEWHERE",
-      "note": "Implied by the per-row claims table1/row{1..8}_mean_output_difference (decimals:3; row 8 = 0.119, next largest row 7 = 0.100) and table1/row8_frac_inputs_output_differs (70%, the largest); smallest nonzero dW by table1/dW_range_min_x_floor (22×). The 0.019 gap between rows 8 and 7 is far outside the 3-decimal tolerance, so the ranking cannot change while those claims pass."
+      "note": "Implied by the per-row claims table1/row{1..8}_mean_output_difference (decimals:3; row 8 = 0.119, next largest row 7 = 0.100) and table1/row8_frac_inputs_output_differs (70%, the largest); smallest nonzero dW by the raw dW claims table1/row{5..8}_dW (row 8 = 0.022; the others 0.109 or more). The draft's '22× floor' multiple is retired with the per-network floors (reviewer revision A3). The 0.019 gap between rows 8 and 7 is far outside the 3-decimal tolerance, so the ranking cannot change while those claims pass."
     },
     {
       "location": "Text line 287 (Fig 10)",
@@ -98,14 +98,24 @@
       "rationale": "'About 1°' read as 1° ± 0.5°, i.e. any value that rounds to 1° at integer precision."
     },
     {
+      "key": "fig2/relu_output_mse_median",
+      "phrase": "'output MSE ≈ 0.005' (proposed pub text revision)",
+      "rationale": "'≈ 0.005' read as ±20% (0.004–0.006); the median over the 35 ReLU networks at or above w* is 0.00447 on the 2,000 held-out inputs (reviewer revision A6)."
+    },
+    {
       "key": "fig2/silu_output_mse_max",
-      "phrase": "'MSE < 1e-5' (proposed pub text revision; replaces 'accurately learned multiplication')",
-      "rationale": "Bound written into the proposed text: the smallest power of ten above the observed SiLU maximum (9.7e-6 over 35 networks, W ≥ w*)."
+      "phrase": "'MSE about 1e-5' (proposed pub text revision; replaces 'accurately learned multiplication')",
+      "rationale": "Order of magnitude: tested as 5e-6 ≤ x ≤ 2e-5. The observed SiLU maximum is 1.1e-5 over 35 networks (W ≥ w*) on the 2,000 held-out inputs (9.7e-6 on the earlier 500), so 'MSE < 1e-5' no longer holds (reviewer revision A6)."
     },
     {
       "key": "fig2/silu_jacobian_cosine_min",
       "phrase": "'cosine ≥ 0.9999' (proposed pub text revision)",
       "rationale": "Bound written into the proposed text; 1 − cos observed 6.6e-5 against 1e-4 allowed. The 20% rule on the cosine itself is not informative here."
+    },
+    {
+      "key": "ablation_floors/frac_ablated_floor_higher",
+      "phrase": "'78%' of ablations have a higher ablated floor",
+      "rationale": "The exact share is 372 of 480 = 77.5% (the 31 never-active units tie exactly), which rounds to 78% only from exactly halfway; tested as 77.5–78.5% (reviewer revision A4)."
     }
   ],
   "threshold_excluded": [

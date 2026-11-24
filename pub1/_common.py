@@ -137,6 +137,15 @@ def claim(name: str, value: Any, location: str) -> dict[str, Any]:
     return {"name": name, "value": value, "pub_text_location": location}
 
 
+def network_floors() -> dict[str, Any]:
+    """The Part 2 per-network floors and comparisons, from pub1/part2_boolean/network_floors.py's last run:
+    {"floors": {network key: floor}, "comparisons": {comparison id: {..., "floor": larger of the two floors}}}."""
+    path = outputs_dir() / "pub1" / "network_floors" / "network_floors.json"
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found: run python -m pub1.part2_boolean.network_floors first")
+    return json.loads(path.read_text())
+
+
 # ---------------------------------------------------------------- mockups (plot steps only)
 
 
