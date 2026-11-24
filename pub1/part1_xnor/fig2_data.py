@@ -4,9 +4,9 @@ quadrant-sorted S_ij matrix (g), and S_ij by quadrant relation over the 10,000 s
 Canonical source(s) in the original research code:
   - notebooks/validate_pairwise_func_a_noise.py:167-250  — quadrant-sorted S_ij (500 inputs, stable sort by
     quadrant code 2·[a > 0] + [b > 0]); replaced by a float64 500-input subset of the shared inputs (decision
-    2026-11-03, Methods edit #2)
+    2026-11-03)
   - scripts/diagnose_jacobian_reconstruction.py, scripts/diagnose_silu_func_a.py:211-214,518-519  — output vs a·b
-    and Jacobian cosine on 500 held-out inputs (hydra_jacobian.mlp.learned_function_metrics; Methods edit #19)
+    and Jacobian cosine on 500 held-out inputs (hydra_jacobian.mlp.learned_function_metrics)
   - Jacobian field and S_ij by quadrant relation: NEW producers (no original)
 
 Reads: $HYDRA_MODELS via pub1.part1_xnor.train (ReLU W = 16 seed 0; all networks for the learned-function table);
@@ -38,7 +38,7 @@ WIDTH, SEED, ACT = 16, 0, "relu"
 DEAD = 1e-6
 N_SUBSET, GRID_N = 500, 30
 NEAR_ZERO = 0.05
-W_STAR = {"relu": 8, "silu": 4}  # docs/methods_edits.md #17
+W_STAR = {"relu": 8, "silu": 4}  # port notes (not distributed)
 QUAD_NAMES = ["(-,-)", "(-,+)", "(+,-)", "(+,+)"]
 
 
@@ -148,7 +148,7 @@ def main() -> None:
                                    "models": "$HYDRA_MODELS"})
     rn, ra = by_rel, summ
     loc_g = "Text line 92 (Figure 2g)"
-    loc_lf = "Part 1 text line 80 and Methods 'Training' [FILL] (Methods edit #19, proposed; author's call)"
+    loc_lf = "Part 1 text line 80 and Methods 'Training' [FILL] (proposed pub text revision, notes not distributed)"
     write_claims(FIGURE, [
         claim("g_same_quadrant_median_sij", rn["network_same"]["median"], loc_g + ": 'same quadrant tend to have Sij near 1'"),
         claim("g_opposite_quadrant_median_sij", rn["network_opposite"]["median"],

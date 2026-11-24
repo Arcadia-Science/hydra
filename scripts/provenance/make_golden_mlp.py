@@ -1,7 +1,7 @@
 """Regenerate tests/fixtures/mlp_golden.npz from the ORIGINAL hydra/ training code.
 
 For regeneration only; not part of the test suite. Reads hydra/ and never writes to it (bytecode writing is
-disabled). Full-length retraining of the stored checkpoints is checked separately (docs/ports/mlp.md); this fixture
+disabled). Full-length retraining of the stored checkpoints is checked separately (port notes, not distributed); this fixture
 holds short runs that the test suite can repeat in about a second.
 
 Originals, executed from source text with ast (the training script mkdirs output directories and imports

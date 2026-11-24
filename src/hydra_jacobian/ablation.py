@@ -26,7 +26,7 @@ Behavior changes vs. the original research code:
   - P after ablation uses hydra_jacobian.modes on live inputs (dead 1e-10, as single_unit_ablation.n_fp); an ablation that
     leaves no live input reports P = 0, as the original.
   - dW uses hydra_jacobian.distances.dw on hydra_jacobian.similarity.sij_values (clipped S_ij; scipy W1); the original used unclipped
-    S_ij and mean |sort(a) - sort(b)| for equal sizes (<= 1e-16 apart, docs/ports/distances.md).
+    S_ij and mean |sort(a) - sort(b)| for equal sizes (<= 1e-16 apart; port notes, not distributed).
   - Diagnostics of the original that no pub-1 number uses (ring-sweep boundaries, cosine summaries, step-4 pair
     table) are not ported here; the angular sweep belongs to the Part 3 producers.
 """

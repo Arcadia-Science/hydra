@@ -6,7 +6,7 @@ N2_duplicate (phase2_AND_or_N2), A (node 8) and B (node 9) each ablated to 0 (th
 inputs.
 
 Figure 6c shows AND_mean N2_duplicate (phase2_AND_mean_N2), where the same ablation (to 0.5, the MEAN value) does change
-the Jacobian: it halves it at every input, exactly, so directions, S_ij, and dW are unchanged (Methods edit #29).
+the Jacobian: it halves it at every input, exactly, so directions, S_ij, and dW are unchanged (pub text revision, notes not distributed).
 
 Canonical source(s) in the original research code:
   - (none: new check) The ablation follows pub1/part2_boolean/fig6_data/export.py (inputs, substrate, ablation values,
@@ -67,7 +67,7 @@ def main() -> None:
                                    "input_seed": 42, "substrate": "pwl", "dead_threshold": DEAD,
                                    "boolnet_data_root": "$HYDRA_BOOLNET_DATA"})
     t251 = "Text (line 251, Part 2 limits): 'removing either pathway leaves the Jacobian unchanged at every input'"
-    m29 = "Fig 6c; Methods edit #29: AND_mean N2_duplicate ablation halves J, directions and dW unchanged"
+    m29 = "Fig 6c; pub text revision (notes not distributed): AND_mean N2_duplicate ablation halves J, directions and dW unchanged"
     write_claims(FIGURE, [
         claim("and_or_dup_ablate_A_max_abs_dJ", meta["AND_or_ablate_A"]["max_abs_dJ"], t251),
         claim("and_or_dup_ablate_B_max_abs_dJ", meta["AND_or_ablate_B"]["max_abs_dJ"], t251),

@@ -313,7 +313,7 @@ def main() -> None:
         claim("median_dW_over_floor_W24", per_w[24]["median_dW_over_floor"], t12),
         claim("typical_mode_rotation_deg_W24", per_w[24]["median_per_mode_shift_deg"], t12),
         claim("median_dW_over_floor_min_across_widths", min(v["median_dW_over_floor"] for v in per_w.values()),
-              t12 + ": 'The median dW … was >> 5 times the sampling floor across all widths' (placeholder; Methods edit #22)"),
+              t12 + ": 'The median dW … was >> 5 times the sampling floor across all widths' (placeholder; pub text revision, notes not distributed)"),
         claim("unsampled_sectors_per_network_max", max(unsampled), "Methods, Comparing polytopes: '0–8 sectors per network'"),
         claim("unsampled_sectors_per_network_min", min(unsampled), "Methods, Comparing polytopes: '0–8 sectors per network'"),
     ]

@@ -35,29 +35,32 @@ conda activate hydra-jacobian
 ## Data
 
 - **Boolean networks** (Part 2) are included in full in `src/hydra_jacobian/data/boolean_networks/` and installed with the package. They were generated with Arcadia's internal boolean-network generator at commit b2df955. Set `HYDRA_BOOLNET_DATA` only to use another copy.
-- **Trained networks** (Parts 1 and 3): the 90 checkpoints are on Zenodo ([ZENODO DOI]). Download and extract them, then set `HYDRA_MODELS` to the extracted folder, which holds `checkpoints/` (ReLU) and `checkpoints_silu/` (SiLU):
-
-  ```bash
-  export HYDRA_MODELS=/path/to/hydra_checkpoints
-  ```
-
-- **Pub 1 data**: the outputs of every producer are on Zenodo ([ZENODO DOI]). The producers write to `$HYDRA_OUTPUTS/pub1/<figure>/` (default `outputs/` in the repository). To check the pub's numbers against the archived outputs without regenerating them, set `HYDRA_OUTPUTS` to the extracted folder (the one that contains `pub1/`) and run `pytest tests/test_pub_claims.py`.
+- **Trained networks** (Parts 1 and 3): all 90 released checkpoints are included in `models/` (about 0.5 MB): `checkpoints/` holds the ReLU networks (widths 2, 4, 6, 8, 10, 12, 16, 24, 32, and 48) and `checkpoints_silu/` the SiLU networks (widths 2–24), five seeds each. The producers read them from there by default; set `HYDRA_MODELS` only to use another copy with the same layout.
+- **Pub 1 data** (optional): every output can be regenerated with `make all-data`. An archived copy of the outputs is on Zenodo ([ZENODO DOI]). The producers write to `$HYDRA_OUTPUTS/pub1/<figure>/` (default `outputs/` in the repository). To check the pub's numbers against the archived outputs without regenerating them, set `HYDRA_OUTPUTS` to the extracted folder (the one that contains `pub1/`) and run `pytest tests/test_pub_claims.py`.
 
 ## Reproducing the pub
 
 ```bash
-make test        # unit and parity tests, about 1–2 min; checkpoint tests skip unless HYDRA_MODELS is set
-make all-data    # every producer (Parts 1–3); needs HYDRA_MODELS
+make test        # unit and parity tests, about 1–2 min
+make all-data    # every producer (Parts 1–3), from the checkpoints in models/
 make pub-check   # make all-data, then check every number the pub states (tests/pub_claims_expected.json)
 ```
 
-With `HYDRA_MODELS` set, `make pub-check` takes about 15 min on an Apple M2 and checks 170 claims. `make part1-data`, `make part2-data`, and `make part3-data` run one part at a time. The data behind each figure (CSV, NPZ, and JSON files) is the reproducibility target. The figures in the pub were drawn from these data, and `plot.py` mockups exist only for Figures 6, 7, 8, and 10–12. See [`pub1/README.md`](pub1/README.md) for details.
+`make pub-check` takes about 15 min on an Apple M2 and checks 170 claims.
+
+Part 2 (Figures 5–8, Table 1) can be verified in a few minutes with:
+
+```bash
+make part2-data && pytest tests/test_pub_claims.py tests/test_pub1_parity.py
+```
+
+The claims and parity checks for figures that haven't been generated yet are skipped. `make part1-data`, `make part2-data`, and `make part3-data` run one part at a time. The data behind each figure (CSV, NPZ, and JSON files) is the reproducibility target. The figures in the pub were drawn from these data, and `plot.py` mockups exist only for Figures 6, 7, 8, and 10–12. See [`pub1/README.md`](pub1/README.md) for details.
 
 `make lint` and `make typecheck` run ruff and mypy.
 
 ### Retraining
 
-`pub1/part1_xnor/train.py` retrains the networks (`make part1-data` uses it for the ReLU width-32 networks that Figure 4c needs). In the environment above, retraining reproduces the released checkpoints bit for bit (same stopping epoch and identical weights for ReLU and SiLU width 16, seed 0); this was checked both with Python from the conda `defaults` channel and with the conda-forge Python that `envs/dev.yml` installs. Float32 training depends on the torch version, the BLAS backend, and the CPU, so on other platforms retrained networks will differ slightly. To reproduce the pub's numbers, use the released checkpoints.
+`pub1/part1_xnor/train.py` retrains the networks; nothing in `make` uses it. In the environment above, retraining reproduces the released checkpoints bit for bit (same stopping epoch and identical weights for ReLU and SiLU width 16, seed 0); this was checked both with Python from the conda `defaults` channel and with the conda-forge Python that `envs/dev.yml` installs. Float32 training depends on the torch version, the BLAS backend, and the CPU, so on other platforms retrained networks will differ slightly. To reproduce the pub's numbers, use the released checkpoints. The test that retrains a network and checks its exact stopping epoch runs only on the reference platform (macOS arm64 with the versions above).
 
 ## Notation
 
@@ -66,6 +69,7 @@ Code uses the pub's one-letter names: `J` for Jacobians, `U` for unit-normalized
 ## Repository layout
 
 - `src/hydra_jacobian/`: the package (Jacobians, S_ij, dW and the sampling floor, polytopes, modes, field stability, ablation, boolean networks, MLPs), with the Part 2 networks in `data/boolean_networks/`.
+- `models/`: the 90 released checkpoints (Parts 1 and 3).
 - `pub1/`: the data producers, one or more per figure.
 - `tests/`: unit tests, parity tests against fixtures from the original research code, and the pub's claims.
 - `scripts/pub_claims_table.py`: writes `docs/pub_claims.md`, a table of every claim, from the producers' outputs.
