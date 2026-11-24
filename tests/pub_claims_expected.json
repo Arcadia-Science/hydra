@@ -120,27 +120,27 @@
     "fig2/relu_jacobian_cosine_median": {
       "pub_value": 0.89,
       "match": "decimals:2",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig2/relu_output_mse_median": {
       "pub_value": 0.005,
       "match": "decimals:3",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig2/relu_r2_median": {
       "pub_value": 0.96,
       "match": "decimals:2",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig2/silu_jacobian_cosine_min": {
       "pub_value": 0.9999,
       "match": "ge",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig2/silu_output_mse_max": {
       "pub_value": 1e-05,
       "match": "le",
-      "note": "proposed pub text revision (notes not distributed)"
+      "note": "proposed pub text revision"
     },
     "fig3/b_analytical_sij": {
       "pub_value": 0.975,
@@ -195,12 +195,12 @@
     "fig4/ab_width_range_relu": {
       "pub_value": "2-48",
       "match": "exact",
-      "note": "pub text says 4 to 24 (pub text revision, notes not distributed); ReLU W = 32, 48 appear only in Fig 4c"
+      "note": "pub text says 4 to 24 (pub text revision); ReLU W = 32, 48 appear only in Fig 4c"
     },
     "fig4/ab_width_range_silu": {
       "pub_value": "2-24",
       "match": "exact",
-      "note": "pub text revision (notes not distributed)"
+      "note": "pub text revision"
     },
     "fig4/c_pc_increases_monotonically": {
       "pub_value": true,
@@ -309,27 +309,27 @@
     "fig6_duplicate_ablation/and_mean_dup_ablate_A_max_abs_J_minus_half_J": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_A_max_abs_dU": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_dW": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_max_abs_J_minus_half_J": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_mean_dup_ablate_B_max_abs_dU": {
       "pub_value": 0,
       "match": "exact",
-      "note": "Evidence for a pub text revision (notes not distributed): in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
+      "note": "Evidence for a pub text revision: in AND_mean N2_duplicate (Fig 6c) the ablation halves J exactly; directions and dW unchanged."
     },
     "fig6_duplicate_ablation/and_or_dup_ablate_A_max_abs_dJ": {
       "pub_value": 0,
@@ -360,7 +360,7 @@
     "fig7/b_frac_rerouted": {
       "pub_value": 70,
       "match": "percent",
-      "note": "pub says 'nearly every input'; a proposed pub text revision (notes not distributed) states 70%"
+      "note": "pub says 'nearly every input'; a proposed pub text revision states 70%"
     },
     "fig7/b_median_matched_sij": {
       "pub_value": 0.33,
@@ -507,8 +507,9 @@
       "match": "exact"
     },
     "fig9/second_layer_max_error": {
-      "pub_value": 3.3e-16,
-      "match": "abs:0.05e-16"
+      "pub_value": 1e-15,
+      "match": "le",
+      "note": "exact to float64 precision; the exact value depends on BLAS summation order"
     },
     "fig9/second_layer_prediction_exact_all": {
       "pub_value": true,

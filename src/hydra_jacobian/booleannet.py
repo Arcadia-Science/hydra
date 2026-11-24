@@ -27,7 +27,7 @@ Behavior changes vs. the original research code:
     torch.autograd.functional.jacobian loop. Checked on every Phase 2 / Phase 3 network and the
     three XOR networks, both substrates, intact and with each pathway ablated, at the 2,000 pub
     inputs: max |difference| 0.0 for pwl and 3.6e-15 for smooth; outputs identical
-    (port notes, not distributed).
+    (tests/test_cited_checks.py; all 2,000 inputs in tests/test_booleannet.py).
   - Rule types other than AND, OR, XOR, MEAN raise ValueError. THRESHOLD (torch_boolnet) and
     IDENTITY (torch_boolnet_pwl) are not ported: no pub-1 network uses them.
   - Ablation takes {node: value} (one or more nodes); the originals took one node.

@@ -38,7 +38,7 @@ WIDTH, SEED, ACT = 16, 0, "relu"
 DEAD = 1e-6
 N_SUBSET, GRID_N = 500, 30
 NEAR_ZERO = 0.05
-W_STAR = {"relu": 8, "silu": 4}  # port notes (not distributed)
+W_STAR = {"relu": 8, "silu": 4}  # the Fig 4e w* (tests/test_cited_checks.py)
 QUAD_NAMES = ["(-,-)", "(-,+)", "(+,-)", "(+,+)"]
 
 
@@ -148,7 +148,7 @@ def main() -> None:
                                    "models": "$HYDRA_MODELS"})
     rn, ra = by_rel, summ
     loc_g = "Text line 92 (Figure 2g)"
-    loc_lf = "Part 1 text line 80 and Methods 'Training' [FILL] (proposed pub text revision, notes not distributed)"
+    loc_lf = "Part 1 text line 80 and Methods 'Training' [FILL] (proposed pub text revision)"
     write_claims(FIGURE, [
         claim("g_same_quadrant_median_sij", rn["network_same"]["median"], loc_g + ": 'same quadrant tend to have Sij near 1'"),
         claim("g_opposite_quadrant_median_sij", rn["network_opposite"]["median"],

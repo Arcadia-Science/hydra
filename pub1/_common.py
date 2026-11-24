@@ -7,7 +7,7 @@ Each producer writes to <outputs>/pub1/<figure>/ (hydra_jacobian.config.outputs_
     (committed; $HYDRA_MANIFESTS overrides the directory).
   - claims.json: every number the pub text or captions state from that figure, as {name, value, pub_text_location}.
     tests/test_pub_claims.py checks each against tests/pub_claims_expected.json.
-Mockups (Figs 6, 7, 8, 10-12; plot.py only) go to <outputs>/pub1/<figure>/mockups/ and are not in the manifest.
+Mockups (the plot steps: fig*_plot.py and plot.py) go to <outputs>/pub1/<figure>/mockups/ and are not in the manifest.
 """
 
 from __future__ import annotations
@@ -137,7 +137,7 @@ def claim(name: str, value: Any, location: str) -> dict[str, Any]:
     return {"name": name, "value": value, "pub_text_location": location}
 
 
-# ---------------------------------------------------------------- mockups (plot.py only)
+# ---------------------------------------------------------------- mockups (plot steps only)
 
 
 def plot_style() -> str:
