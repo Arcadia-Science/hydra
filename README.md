@@ -62,6 +62,16 @@ The claims and parity checks for figures that haven't been generated yet are ski
 
 `pub1/part1_xnor/train.py` retrains the networks; nothing in `make` uses it. Retraining reproduces the released checkpoints bit for bit only on the reference platform: macOS arm64 with the package versions in `envs/dev.yml` (same stopping epoch and identical weights for ReLU and SiLU width 16, seed 0; checked both with Python from the conda `defaults` channel and with the conda-forge Python that `envs/dev.yml` installs). Float32 training depends on the torch version, the BLAS backend, and the CPU, so on other platforms training follows a different trajectory and yields different networks. For example, on Linux x86_64 with the same package versions, ReLU W = 16, seed 0 stops at epoch 451 instead of 622. The checkpoints shipped in `models/` are therefore the reference for every number in the pub. The test that retrains a network and checks its exact stopping epoch runs only on the reference platform.
 
+### Regenerating the boolean networks
+
+The Part 2 networks are built on the Arcadia Science boolean-network generator by David Mets. The parts of it the networks need, and the Phase 2 and Phase 3 generation scripts, are in `pub1/part2_boolean/generate_networks/`.
+
+```bash
+make networks    # Phase 2, then Phase 3 (which reads Phase 2's output), into outputs/pub1/networks/
+```
+
+This takes a few seconds. Besides the network and metadata files, it writes 58 intermediate sample files (NPZ, about 39 MB) that the Phase 3 scripts read; none of them are shipped. `tests/test_generate_networks.py` (part of `make test`) regenerates everything in a temporary directory and checks that each of the 39 shipped files in `src/hydra_jacobian/data/boolean_networks/` is byte-identical (SHA-256) to its regenerated copy. The three-input XOR networks (Figure 8) are not among these files: they are built directly in `hydra_jacobian.booleannet` (`xor_grouping_network`).
+
 ## Notation
 
 Code uses the pub's one-letter names: `J` for Jacobians, `U` for unit-normalized Jacobians, `S` for S_ij matrices, `X` for inputs, `W` for weights or widths, and `A` for generic matrices. The linter's naming rule is relaxed for these names (`pyproject.toml`).
@@ -70,7 +80,7 @@ Code uses the pub's one-letter names: `J` for Jacobians, `U` for unit-normalized
 
 - `src/hydra_jacobian/`: the package (Jacobians, S_ij, dW and the sampling floor, polytopes, modes, field stability, ablation, boolean networks, MLPs), with the Part 2 networks in `data/boolean_networks/`.
 - `models/`: the 90 released checkpoints (Parts 1 and 3).
-- `pub1/`: the data producers, one or more per figure.
+- `pub1/`: the data producers, one or more per figure, and the Part 2 network generation (`pub1/part2_boolean/generate_networks/`).
 - `tests/`: unit tests, parity tests against fixtures from the original research code, and the pub's claims.
 - `scripts/pub_claims_table.py`: writes `docs/pub_claims.md`, a table of every claim, from the producers' outputs.
 - `scripts/provenance/`: how the test fixtures were generated (not runnable here).
