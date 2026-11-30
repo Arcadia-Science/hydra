@@ -7,8 +7,9 @@ its own process, as under make, so each starts from a fresh legacy NumPy random 
 On macOS arm64 (where the shipped files were generated) all 39 files are byte-identical (SHA-256). On other platforms
 the network and metadata files are still byte-identical, but the five files of sample statistics (STATS: float32 means
 and differences over 10,000 samples) differ in the last bits, because float32 reductions round differently with other
-SIMD widths (seen on Linux x86_64 in CI). Those are compared as JSON: same structure and non-float values, floats
-within FLOAT_TOL.
+SIMD widths and float32 exp differs in the last bit (seen on Linux x86_64 in CI). Those are compared as JSON: same
+structure and non-float values, floats within FLOAT_TOL, and fractions of samples above a threshold (frac_*) within
+FRAC_TOL, since a sample within float32 rounding of the threshold can land on either side (1-2 of 10,000 in CI).
 """
 
 import hashlib
@@ -32,6 +33,7 @@ STATS = {"redundancy_phase2/cross_variant_summary.json", "redundancy_phase2/vali
          "redundancy_phase3/validation.json", "redundancy_phase3/validation_extended.json",
          "redundancy_phase3/validation_function_isolation.json"}
 FLOAT_TOL = {"rel_tol": 1e-5, "abs_tol": 1e-7}
+FRAC_TOL = 5 / 10_000  # five samples
 REFERENCE = platform.system() == "Darwin" and platform.machine() == "arm64"
 
 
@@ -40,7 +42,7 @@ def _sha256(path: Path) -> str:
 
 
 def _json_mismatches(a, b, where: str = "") -> list[str]:
-    """Paths at which two parsed JSON values differ (floats within FLOAT_TOL count as equal)."""
+    """Paths at which two parsed JSON values differ (floats within FLOAT_TOL, frac_* within FRAC_TOL, count as equal)."""
     if isinstance(a, dict) and isinstance(b, dict):
         if a.keys() != b.keys():
             return [f"{where}: keys differ"]
@@ -50,7 +52,8 @@ def _json_mismatches(a, b, where: str = "") -> list[str]:
             return [f"{where}: lengths differ"]
         return [m for i, (x, y) in enumerate(zip(a, b, strict=True)) for m in _json_mismatches(x, y, f"{where}[{i}]")]
     if isinstance(a, float) and isinstance(b, float):
-        return [] if math.isclose(a, b, **FLOAT_TOL) else [f"{where}: {a!r} != {b!r}"]
+        tol = {"rel_tol": 0.0, "abs_tol": FRAC_TOL} if where.rsplit("/", 1)[-1].startswith("frac_") else FLOAT_TOL
+        return [] if math.isclose(a, b, **tol) else [f"{where}: {a!r} != {b!r}"]
     return [] if type(a) is type(b) and a == b else [f"{where}: {a!r} != {b!r}"]
 
 
@@ -88,4 +91,4 @@ def test_sample_statistics(regenerated):
     else:
         bad = {p: m for p in sorted(STATS) if (m := _json_mismatches(json.loads((SHIPPED / p).read_text()),
                                                                      json.loads((regenerated / p).read_text())))}
-        assert not bad, f"sample statistics differ beyond {FLOAT_TOL}: {bad}"
+        assert not bad, f"sample statistics differ beyond {FLOAT_TOL} (frac_*: {FRAC_TOL}): {bad}"
