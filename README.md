@@ -1,6 +1,6 @@
 # hydra
 
-This repository accompanies the pub "hydra: A sensor for redundancy in complex systems" ([PUB LINK]). It contains `hydra_jacobian`, a Python package implementing hydra, and the scripts that produce the data behind every figure in the pub.
+This repository accompanies the pub ["hydra: A sensor for the internal pathways of complex systems"](https://thestacks.org/publications/method-hydra/) (DOI: [10.57844/arcadia-3utq-negx](https://doi.org/10.57844/arcadia-3utq-negx)). It contains `hydra_jacobian`, a Python package implementing hydra, and the scripts that produce the data behind every figure in the pub.
 
 ## What hydra measures
 
@@ -36,7 +36,7 @@ conda activate hydra-jacobian
 
 - **Boolean networks** (Part 2) are included in full in `src/hydra_jacobian/data/boolean_networks/` and installed with the package. They were generated with Arcadia's internal boolean-network generator at commit b2df955. Set `HYDRA_BOOLNET_DATA` only to use another copy.
 - **Trained networks** (Parts 1 and 3): all 90 released checkpoints are included in `models/` (about 0.5 MB): `checkpoints/` holds the ReLU networks (widths 2, 4, 6, 8, 10, 12, 16, 24, 32, and 48) and `checkpoints_silu/` the SiLU networks (widths 2–24), five seeds each. The producers read them from there by default; set `HYDRA_MODELS` only to use another copy with the same layout.
-- **Pub 1 data** (optional): every output can be regenerated with `make all-data`. An archived copy of the outputs is on Zenodo ([ZENODO DOI]). The producers write to `$HYDRA_OUTPUTS/pub1/<figure>/` (default `outputs/` in the repository). To check the pub's numbers against the archived outputs without regenerating them, set `HYDRA_OUTPUTS` to the extracted folder (the one that contains `pub1/`) and run `pytest tests/test_pub_claims.py`.
+- **Pub 1 data**: the outputs aren't archived separately because all of them regenerate from this repository: `make all-data` produces them, and `make pub-check` produces them and then checks every number the pub states. The producers write to `$HYDRA_OUTPUTS/pub1/<figure>/` (default `outputs/` in the repository).
 
 ## Reproducing the pub
 
@@ -84,6 +84,10 @@ Code uses the pub's one-letter names: `J` for Jacobians, `U` for unit-normalized
 - `tests/`: unit tests, parity tests against fixtures from the original research code, and the pub's claims.
 - `scripts/pub_claims_table.py`: writes `docs/pub_claims.md`, a table of every claim, from the producers' outputs.
 - `scripts/provenance/`: how the test fixtures were generated (not runnable here).
+
+## Citation
+
+If you use this software, please cite the pub (DOI: [10.57844/arcadia-3utq-negx](https://doi.org/10.57844/arcadia-3utq-negx)). The citation metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## License
 
